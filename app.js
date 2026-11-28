@@ -1,4 +1,14 @@
 ﻿(function () {
+  if (typeof TOPICS === "undefined" || !Array.isArray(TOPICS) || TOPICS.length === 0) {
+    const countStat = document.getElementById("topics-count-stat");
+    if (countStat) countStat.textContent = "0 Topics";
+    const scoreStat = document.getElementById("score-stat");
+    if (scoreStat) scoreStat.textContent = "0 / 0";
+    const yearEl = document.getElementById("copyright-year");
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    if (typeof renderUpdates === "function") renderUpdates();
+    return;
+  }
   const defaultTopics = [
     {
       title: "Solar System",
@@ -84,6 +94,16 @@
   }
 
   safeRun(function () {
+  if (typeof TOPICS === "undefined" || !Array.isArray(TOPICS) || TOPICS.length === 0) {
+    const countStat = document.getElementById("topics-count-stat");
+    if (countStat) countStat.textContent = "0 Topics";
+    const scoreStat = document.getElementById("score-stat");
+    if (scoreStat) scoreStat.textContent = "0 / 0";
+    const yearEl = document.getElementById("copyright-year");
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    if (typeof renderUpdates === "function") renderUpdates();
+    return;
+  }
     if (typeof BRAND_CONFIG !== "undefined" && BRAND_CONFIG) {
       const nameEl = document.getElementById("brand-name");
       const tagEl = document.getElementById("brand-tagline");
@@ -161,6 +181,16 @@
         btn.classList.add("correct");
       }
       btn.addEventListener("click", function () {
+  if (typeof TOPICS === "undefined" || !Array.isArray(TOPICS) || TOPICS.length === 0) {
+    const countStat = document.getElementById("topics-count-stat");
+    if (countStat) countStat.textContent = "0 Topics";
+    const scoreStat = document.getElementById("score-stat");
+    if (scoreStat) scoreStat.textContent = "0 / 0";
+    const yearEl = document.getElementById("copyright-year");
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    if (typeof renderUpdates === "function") renderUpdates();
+    return;
+  }
         quizOptEl.querySelectorAll(".quiz-opt-btn").forEach(function (b) {
           b.classList.remove("correct", "wrong");
         });
@@ -180,6 +210,16 @@
 
   function renderTopic(idx) {
     safeRun(function () {
+  if (typeof TOPICS === "undefined" || !Array.isArray(TOPICS) || TOPICS.length === 0) {
+    const countStat = document.getElementById("topics-count-stat");
+    if (countStat) countStat.textContent = "0 Topics";
+    const scoreStat = document.getElementById("score-stat");
+    if (scoreStat) scoreStat.textContent = "0 / 0";
+    const yearEl = document.getElementById("copyright-year");
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    if (typeof renderUpdates === "function") renderUpdates();
+    return;
+  }
       activeIdx = idx;
       const topic = topics[idx];
       if (!topic) return;
@@ -211,6 +251,16 @@
 
   function renderTabs() {
     safeRun(function () {
+  if (typeof TOPICS === "undefined" || !Array.isArray(TOPICS) || TOPICS.length === 0) {
+    const countStat = document.getElementById("topics-count-stat");
+    if (countStat) countStat.textContent = "0 Topics";
+    const scoreStat = document.getElementById("score-stat");
+    if (scoreStat) scoreStat.textContent = "0 / 0";
+    const yearEl = document.getElementById("copyright-year");
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    if (typeof renderUpdates === "function") renderUpdates();
+    return;
+  }
       if (!tabsEl) return;
       tabsEl.innerHTML = "";
       topics.forEach(function (topic, idx) {
@@ -219,6 +269,16 @@
         btn.className = "tab-btn" + (idx === activeIdx ? " active" : "");
         btn.textContent = topic.title;
         btn.addEventListener("click", function () {
+  if (typeof TOPICS === "undefined" || !Array.isArray(TOPICS) || TOPICS.length === 0) {
+    const countStat = document.getElementById("topics-count-stat");
+    if (countStat) countStat.textContent = "0 Topics";
+    const scoreStat = document.getElementById("score-stat");
+    if (scoreStat) scoreStat.textContent = "0 / 0";
+    const yearEl = document.getElementById("copyright-year");
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    if (typeof renderUpdates === "function") renderUpdates();
+    return;
+  }
           renderTopic(idx);
         });
         tabsEl.appendChild(btn);
@@ -228,6 +288,16 @@
 
   function renderUpdates() {
     safeRun(function () {
+  if (typeof TOPICS === "undefined" || !Array.isArray(TOPICS) || TOPICS.length === 0) {
+    const countStat = document.getElementById("topics-count-stat");
+    if (countStat) countStat.textContent = "0 Topics";
+    const scoreStat = document.getElementById("score-stat");
+    if (scoreStat) scoreStat.textContent = "0 / 0";
+    const yearEl = document.getElementById("copyright-year");
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    if (typeof renderUpdates === "function") renderUpdates();
+    return;
+  }
       if (!updatesEl) return;
       updatesEl.innerHTML = "";
       updates.forEach(function (item) {
@@ -267,5 +337,6 @@
 
   renderUpdates();
 })();
+
 
 

@@ -1001,3 +1001,43 @@ section#recent-campaigns .campaign-arrow:hover {
   border-color: #16a34a;
   color: #16a34a;
 }
+
+/* Clean Coming Soon Block for Our Recent Campaigns */
+section#recent-campaigns .campaign-soon-box {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 52px 28px;
+  text-align: center;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fafafa;
+}
+
+section#recent-campaigns .soon-pill {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #111827;
+  color: #4ade80;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+section#recent-campaigns .campaign-soon-box h3 {
+  font-size: clamp(1.35rem, 2.3vw, 2rem);
+  font-weight: 900;
+  color: #111827;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+section#recent-campaigns .campaign-soon-box p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #475569;
+  max-width: 500px;
+  margin: 0 auto;
+}

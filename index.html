@@ -164,7 +164,7 @@
     </div>
   </footer>
 
-    <script>
+      <script>
   (function () {
     const yearEl = document.getElementById("copyright-year");
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
@@ -175,50 +175,255 @@
     if (!ctx) return;
 
     let t = 0;
-    function draw() {
-      t += 0.015;
-      const w = canvas.width;
-      const h = canvas.height;
-      ctx.clearRect(0, 0, w, h);
 
-      const bg = ctx.createLinearGradient(0, 0, w, h);
-      bg.addColorStop(0, "#0b2447");
-      bg.addColorStop(0.55, "#19376d");
-      bg.addColorStop(1, "#0a192f");
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, w, h);
+    function drawPalmTree(x, baseY, scale, sway) {
+      ctx.save();
+      ctx.translate(x, baseY);
+      ctx.scale(scale, scale);
 
-      const glow = ctx.createRadialGradient(w * 0.62, h * 0.45, 20, w * 0.62, h * 0.45, 420);
-      glow.addColorStop(0, "rgba(56, 189, 248, 0.24)");
-      glow.addColorStop(1, "rgba(56, 189, 248, 0)");
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, w, h);
+      // Curved trunk
+      ctx.strokeStyle = "#5b8fb9";
+      ctx.lineWidth = 7;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(sway * 18, -58, sway * 10, -116);
+      ctx.stroke();
 
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
-      ctx.lineWidth = 1;
-      const step = 48;
-      const offsetX = (t * 14) % step;
-      for (let x = -step + offsetX; x < w + step; x += step) {
+      // Fronds
+      const topX = sway * 10;
+      const topY = -116;
+      const angles = [-2.55, -2.05, -1.57, -1.08, -0.58, 0.22, 2.92];
+      angles.forEach((ang, idx) => {
+        const len = idx === 2 ? 56 : 46;
+        const endX = topX + Math.cos(ang + sway * 0.12) * len;
+        const endY = topY + Math.sin(ang + sway * 0.12) * len + 12;
+
+        ctx.strokeStyle = idx % 2 === 0 ? "#8ab4f8" : "#c084fc";
+        ctx.lineWidth = 3.2;
         ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, h);
+        ctx.moveTo(topX, topY);
+        ctx.quadraticCurveTo(
+          (topX + endX) * 0.5,
+          topY - 14,
+          endX,
+          endY
+        );
+        ctx.stroke();
+      });
+
+      ctx.restore();
+    }
+
+    function drawWireframeMountains(w, horizonY) {
+      ctx.save();
+      ctx.strokeStyle = "rgba(96, 165, 250, 0.55)";
+      ctx.lineWidth = 1.2;
+
+      const peaks = [
+        [0, horizonY, w * 0.12, horizonY - 76, w * 0.24, horizonY],
+        [w * 0.18, horizonY, w * 0.31, horizonY - 58, w * 0.44, horizonY],
+        [w * 0.56, horizonY, w * 0.70, horizonY - 64, w * 0.84, horizonY],
+        [w * 0.78, horizonY, w * 0.91, horizonY - 82, w, horizonY]
+      ];
+
+      peaks.forEach(([x1, y1, px, py, x2, y2]) => {
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(px, py);
+        ctx.lineTo(x2, y2);
+        ctx.closePath();
+        ctx.stroke();
+
+        // Facet lines
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo((x1 + x2) * 0.5, y1);
+        ctx.stroke();
+      });
+
+      ctx.restore();
+    }
+
+    function drawRetroGrid(w, h, horizonY, scroll) {
+      ctx.save();
+      const groundGrad = ctx.createLinearGradient(0, horizonY, 0, h);
+      groundGrad.addColorStop(0, "#1d4ed8");
+      groundGrad.addColorStop(0.5, "#0284c7");
+      groundGrad.addColorStop(1, "#0f172a");
+      ctx.fillStyle = groundGrad;
+      ctx.fillRect(0, horizonY, w, h - horizonY);
+
+      ctx.strokeStyle = "rgba(125, 211, 252, 0.55)";
+      ctx.lineWidth = 1.25;
+
+      const vpX = w * 0.53;
+      const cols = 22;
+      for (let i = -cols; i <= cols; i++) {
+        const bottomX = vpX + i * 76;
+        ctx.beginPath();
+        ctx.moveTo(vpX + i * 10, horizonY);
+        ctx.lineTo(bottomX, h);
         ctx.stroke();
       }
-      for (let y = 0; y < h + step; y += step) {
+
+      const rows = 14;
+      for (let r = 0; r < rows; r++) {
+        const p = ((r + scroll) / rows);
+        const y = horizonY + Math.pow(p, 1.75) * (h - horizonY);
         ctx.beginPath();
         ctx.moveTo(0, y);
         ctx.lineTo(w, y);
         ctx.stroke();
       }
+      ctx.restore();
+    }
+
+    function drawTRex(cx, baseY, stride, bob) {
+      ctx.save();
+      ctx.translate(cx, baseY + bob);
+
+      // Soft ground shadow
+      ctx.fillStyle = "rgba(2, 6, 23, 0.35)";
+      ctx.beginPath();
+      ctx.ellipse(0, 6, 56, 12, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Tail
+      ctx.fillStyle = "#5c2d16";
+      ctx.beginPath();
+      ctx.moveTo(-24, -44);
+      ctx.quadraticCurveTo(-72, -48, -96, -24);
+      ctx.quadraticCurveTo(-64, -16, -22, -22);
+      ctx.closePath();
+      ctx.fill();
+
+      // Back leg & front leg with walking stride
+      const legSwingA = Math.sin(stride) * 14;
+      const legSwingB = Math.sin(stride + Math.PI) * 14;
+
+      // Back leg
+      ctx.fillStyle = "#4a2311";
+      ctx.beginPath();
+      ctx.roundRect(-14 + legSwingB * 0.5, -24, 14, 26 + legSwingB * 0.35, 5);
+      ctx.fill();
+
+      // Torso
+      const bodyGrad = ctx.createLinearGradient(-25, -72, 28, -16);
+      bodyGrad.addColorStop(0, "#8c4a27");
+      bodyGrad.addColorStop(0.65, "#6b3418");
+      bodyGrad.addColorStop(1, "#431e0c");
+      ctx.fillStyle = bodyGrad;
+      ctx.beginPath();
+      ctx.ellipse(0, -44, 28, 25, -0.22, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Belly highlight
+      ctx.fillStyle = "#b06a43";
+      ctx.beginPath();
+      ctx.ellipse(11, -39, 13, 17, -0.15, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Front leg
+      ctx.fillStyle = "#7a3e1f";
+      ctx.beginPath();
+      ctx.roundRect(4 + legSwingA * 0.5, -24, 15, 27 + legSwingA * 0.35, 5);
+      ctx.fill();
+
+      // Small arms
+      ctx.strokeStyle = "#6b3418";
+      ctx.lineWidth = 5;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(18, -50);
+      ctx.lineTo(28, -42);
+      ctx.lineTo(24, -36);
+      ctx.stroke();
+
+      // Head & jaws
+      ctx.fillStyle = "#8c4a27";
+      ctx.beginPath();
+      ctx.roundRect(6, -88, 38, 28, 9);
+      ctx.fill();
+
+      // Lower jaw
+      ctx.fillStyle = "#6b3418";
+      ctx.beginPath();
+      ctx.roundRect(10, -64, 30, 10, 5);
+      ctx.fill();
+
+      // Teeth
+      ctx.fillStyle = "#f8fafc";
+      for (let tx = 15; tx <= 35; tx += 6) {
+        ctx.beginPath();
+        ctx.moveTo(tx, -62);
+        ctx.lineTo(tx + 2.5, -56);
+        ctx.lineTo(tx + 5, -62);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Eye
+      ctx.fillStyle = "#fef08a";
+      ctx.beginPath();
+      ctx.arc(24, -76, 4.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath();
+      ctx.arc(25, -76, 2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function draw() {
+      t += 0.025;
+      const w = canvas.width;
+      const h = canvas.height;
+      const horizonY = h * 0.62;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Sky gradient matching reference banner
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+      skyGrad.addColorStop(0, "#1e63b8");
+      skyGrad.addColorStop(0.55, "#4fa3e3");
+      skyGrad.addColorStop(1, "#a5d8ff");
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, w, horizonY);
+
+      // Wireframe mountains & retro perspective grid
+      drawWireframeMountains(w, horizonY);
+      drawRetroGrid(w, h, horizonY, t * 2.2);
+
+      // Left and right palm trees with gentle breeze sway
+      const sway = Math.sin(t * 1.4);
+      drawPalmTree(w * 0.28, horizonY + 12, 0.92, sway);
+      drawPalmTree(w * 0.35, horizonY + 28, 0.72, -sway * 0.8);
+      drawPalmTree(w * 0.74, horizonY + 10, 0.95, sway * 0.9);
+      drawPalmTree(w * 0.82, horizonY + 26, 0.74, -sway);
+
+      // Walking T-Rex in center-right
+      const rexX = w * 0.53 + Math.sin(t * 0.8) * 18;
+      const rexY = horizonY + 46 + Math.abs(Math.sin(t * 4.5)) * 4;
+      const rexScale = 1.45 + Math.sin(t * 0.8) * 0.06;
+
+      ctx.save();
+      ctx.translate(rexX, rexY);
+      ctx.scale(rexScale, rexScale);
+      drawTRex(0, 0, t * 9, Math.sin(t * 9) * 3);
+      ctx.restore();
 
       requestAnimationFrame(draw);
     }
+
     draw();
   })();
   </script>
   
 </body>
 </html>
+
 
 
 

@@ -164,7 +164,7 @@
     </div>
   </footer>
 
-                    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+                      <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
   <script src="https://unpkg.com/three@0.160.0/examples/js/loaders/GLTFLoader.js"></script>
   <script>
   (function () {
@@ -179,43 +179,56 @@
       renderer = new THREE.WebGLRenderer({
         canvas: canvas,
         antialias: true,
-        powerPreference: "low-power"
+        powerPreference: "high-performance"
       });
     } catch (e) {
       return;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.24;
+    renderer.toneMappingExposure = 1.25;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x09192f);
-    scene.fog = new THREE.FogExp2(0x164e87, 0.009);
+    scene.background = new THREE.Color(0x0b2545);
+    scene.fog = new THREE.FogExp2(0x1e5c97, 0.0082);
 
-    const camera = new THREE.PerspectiveCamera(40, 21 / 9, 0.1, 220);
-    camera.position.set(0, 3.9, 16.0);
-    camera.lookAt(0, 2.1, -5);
+    // Environment reflection map for realistic metallic & glass sheen
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envScene = new THREE.Scene();
+    envScene.background = new THREE.Color(0x1d4ed8);
+    const envLight1 = new THREE.DirectionalLight(0xffffff, 3.5);
+    envLight1.position.set(10, 15, 10);
+    const envLight2 = new THREE.DirectionalLight(0x38bdf8, 2.5);
+    envLight2.position.set(-10, 6, -8);
+    envScene.add(envLight1, envLight2);
+    const envRT = pmrem.fromScene(envScene, 0.04);
+    scene.environment = envRT.texture;
+    pmrem.dispose();
 
-    // Lighting for metallic + neon robot look
-    const hemiLight = new THREE.HemisphereLight(0xbae6fd, 0x050b14, 1.25);
+    const camera = new THREE.PerspectiveCamera(40, 21 / 9, 0.1, 240);
+    camera.position.set(0, 3.8, 16.2);
+    camera.lookAt(0, 2.1, -6);
+
+    // Balanced lighting
+    const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x061021, 1.2);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.3);
-    keyLight.position.set(10, 18, 12);
+    const keyLight = new THREE.DirectionalLight(0xfff7ed, 2.4);
+    keyLight.position.set(11, 18, 12);
     scene.add(keyLight);
 
-    const cyanRim = new THREE.DirectionalLight(0x22d3ee, 2.0);
-    cyanRim.position.set(-12, 9, -8);
-    scene.add(cyanRim);
+    const rimLight = new THREE.DirectionalLight(0x67e8f9, 1.8);
+    rimLight.position.set(-12, 9, -9);
+    scene.add(rimLight);
 
-    const coreLight = new THREE.PointLight(0x38bdf8, 1.8, 14);
+    const coreLight = new THREE.PointLight(0x38bdf8, 1.6, 12);
     scene.add(coreLight);
 
-    // Ground & retro grid
-    const groundGeo = new THREE.PlaneGeometry(180, 180);
+    // Ground & grid
+    const groundGeo = new THREE.PlaneGeometry(200, 200);
     const groundMat = new THREE.MeshStandardMaterial({
-      color: 0x061f3a,
+      color: 0x072644,
       roughness: 0.35,
       metalness: 0.55
     });
@@ -223,37 +236,37 @@
     ground.rotation.x = -Math.PI / 2;
     scene.add(ground);
 
-    const gridHelper = new THREE.GridHelper(160, 80, 0x38bdf8, 0x0369a1);
+    const gridHelper = new THREE.GridHelper(180, 96, 0x38bdf8, 0x0369a1);
     gridHelper.position.y = 0.015;
     scene.add(gridHelper);
 
-    // Central Highway
-    const roadWidth = 8.2;
-    const roadLength = 160;
+    // Realistic highway surface with subtle sheen
+    const roadWidth = 8.0;
+    const roadLength = 180;
     const roadGeo = new THREE.PlaneGeometry(roadWidth, roadLength);
     const roadMat = new THREE.MeshStandardMaterial({
-      color: 0x0b1120,
-      roughness: 0.28,
-      metalness: 0.6
+      color: 0x111827,
+      roughness: 0.24,
+      metalness: 0.68
     });
     const road = new THREE.Mesh(roadGeo, roadMat);
     road.rotation.x = -Math.PI / 2;
-    road.position.set(0, 0.03, -36);
+    road.position.set(0, 0.03, -40);
     scene.add(road);
 
-    const edgeMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+    const edgeMat = new THREE.MeshBasicMaterial({ color: 0x94a3b8 });
     [-roadWidth * 0.47, roadWidth * 0.47].forEach((ex) => {
-      const edgeGeo = new THREE.PlaneGeometry(0.15, roadLength);
+      const edgeGeo = new THREE.PlaneGeometry(0.12, roadLength);
       const edge = new THREE.Mesh(edgeGeo, edgeMat);
       edge.rotation.x = -Math.PI / 2;
-      edge.position.set(ex, 0.04, -36);
+      edge.position.set(ex, 0.04, -40);
       scene.add(edge);
     });
 
     const laneStripes = [];
-    const stripeGeo = new THREE.PlaneGeometry(0.18, 2.6);
-    const stripeMat = new THREE.MeshBasicMaterial({ color: 0x22d3ee });
-    const stripeCount = 28;
+    const stripeGeo = new THREE.PlaneGeometry(0.14, 2.5);
+    const stripeMat = new THREE.MeshBasicMaterial({ color: 0xeab308 });
+    const stripeCount = 30;
     const stripeSpacing = 4.6;
     for (let i = 0; i < stripeCount; i++) {
       [-1.35, 1.35].forEach((lx) => {
@@ -265,259 +278,244 @@
       });
     }
 
-    // Window texture for looping 3D buildings
-    function makeWindowTexture(cols, rows, litHex, baseHex) {
+    // Fine architectural curtain-wall texture (avoids oversized Roblox-like squares)
+    function makeArchitecturalTexture(cols, rows, tintHex) {
       const c = document.createElement("canvas");
-      c.width = 256;
-      c.height = 512;
+      c.width = 512;
+      c.height = 1024;
       const g = c.getContext("2d");
-      g.fillStyle = baseHex;
+
+      const bgGrad = g.createLinearGradient(0, 0, 512, 1024);
+      bgGrad.addColorStop(0, "#0f172a");
+      bgGrad.addColorStop(1, "#1e293b");
+      g.fillStyle = bgGrad;
       g.fillRect(0, 0, c.width, c.height);
 
-      const padX = 14;
-      const padY = 18;
-      const cellW = (c.width - padX * (cols + 1)) / cols;
-      const cellH = (c.height - padY * (rows + 1)) / rows;
+      const cellW = c.width / cols;
+      const cellH = c.height / rows;
 
       for (let r = 0; r < rows; r++) {
         for (let col = 0; col < cols; col++) {
-          const seed = (r * 31 + col * 17) % 11;
-          g.fillStyle = seed < 4 ? litHex : "rgba(15, 23, 42, 0.65)";
-          g.fillRect(
-            padX + col * (cellW + padX),
-            padY + r * (cellH + padY),
-            cellW,
-            cellH
-          );
+          const x = col * cellW + 4;
+          const y = r * cellH + 4;
+          const w = cellW - 8;
+          const h = cellH - 8;
+          const lit = ((r * 13 + col * 7) % 5) === 0;
+          g.fillStyle = lit ? tintHex : "rgba(148, 163, 184, 0.14)";
+          g.fillRect(x, y, w, h);
         }
       }
+
       const tex = new THREE.CanvasTexture(c);
       tex.wrapS = THREE.RepeatWrapping;
       tex.wrapT = THREE.RepeatWrapping;
       return tex;
     }
 
-    const winTexA = makeWindowTexture(4, 10, "#38bdf8", "#081b33");
-    const winTexB = makeWindowTexture(3, 9, "#a855f7", "#111827");
+    const archTexA = makeArchitecturalTexture(12, 32, "rgba(125, 211, 252, 0.42)");
+    const archTexB = makeArchitecturalTexture(10, 28, "rgba(253, 230, 138, 0.34)");
 
-    // Looping 3D Buildings
+    // Looping sleek city towers
     const buildings = [];
     const zNear = 18;
-    const zFar = -86;
+    const zFar = -92;
 
-    function createBuildingMesh(w, h, d, winTex, trimColor) {
+    function createSleekTower(w, h, d, archTex) {
       const grp = new THREE.Group();
       const bodyGeo = new THREE.BoxGeometry(w, h, d);
       const bodyMat = new THREE.MeshStandardMaterial({
-        map: winTex,
-        emissiveMap: winTex,
-        emissive: new THREE.Color(0xffffff),
-        emissiveIntensity: 0.55,
-        roughness: 0.25,
-        metalness: 0.6
+        map: archTex,
+        emissiveMap: archTex,
+        emissive: new THREE.Color(0x38bdf8),
+        emissiveIntensity: 0.28,
+        roughness: 0.2,
+        metalness: 0.78
       });
       const body = new THREE.Mesh(bodyGeo, bodyMat);
       body.position.y = h * 0.5;
       grp.add(body);
 
-      const edges = new THREE.EdgesGeometry(bodyGeo);
-      const lineMat = new THREE.LineBasicMaterial({
-        color: trimColor,
-        transparent: true,
-        opacity: 0.7
+      const crownGeo = new THREE.BoxGeometry(w * 0.88, 0.25, d * 0.88);
+      const crownMat = new THREE.MeshStandardMaterial({
+        color: 0x334155,
+        roughness: 0.3,
+        metalness: 0.85
       });
-      grp.add(new THREE.LineSegments(edges, lineMat));
+      const crown = new THREE.Mesh(crownGeo, crownMat);
+      crown.position.y = h + 0.12;
+      grp.add(crown);
+
       return grp;
     }
 
-    const buildingSpecs = [
-      { x: -8.6,  z: -10, w: 3.6, h: 9.0,  d: 3.6, tex: winTexA, trim: 0x38bdf8 },
-      { x: -13.4, z: -26, w: 4.2, h: 13.0, d: 4.2, tex: winTexB, trim: 0xc084fc },
-      { x: -8.8,  z: -42, w: 3.5, h: 7.8,  d: 3.5, tex: winTexA, trim: 0x22d3ee },
-      { x: -13.8, z: -58, w: 4.4, h: 11.5, d: 4.4, tex: winTexB, trim: 0x38bdf8 },
-      { x: -9.0,  z: -74, w: 3.8, h: 9.6,  d: 3.8, tex: winTexA, trim: 0xc084fc },
+    const towerSpecs = [
+      { x: -9.2,  z: -12, w: 3.0, h: 11.5, d: 3.0, tex: archTexA },
+      { x: -13.8, z: -28, w: 3.6, h: 15.5, d: 3.6, tex: archTexB },
+      { x: -9.5,  z: -44, w: 2.8, h: 9.5,  d: 2.8, tex: archTexA },
+      { x: -14.2, z: -60, w: 3.8, h: 14.0, d: 3.8, tex: archTexB },
+      { x: -9.8,  z: -76, w: 3.2, h: 12.2, d: 3.2, tex: archTexA },
 
-      { x: 8.6,   z: -14, w: 3.6, h: 10.4, d: 3.6, tex: winTexB, trim: 0x38bdf8 },
-      { x: 13.5,  z: -30, w: 4.2, h: 13.8, d: 4.2, tex: winTexA, trim: 0x22d3ee },
-      { x: 8.8,   z: -46, w: 3.5, h: 8.2,  d: 3.5, tex: winTexB, trim: 0xc084fc },
-      { x: 13.8,  z: -62, w: 4.4, h: 12.0, d: 4.4, tex: winTexA, trim: 0x38bdf8 },
-      { x: 9.0,   z: -78, w: 3.8, h: 9.2,  d: 3.8, tex: winTexB, trim: 0x22d3ee }
+      { x: 9.2,   z: -16, w: 3.0, h: 12.8, d: 3.0, tex: archTexB },
+      { x: 13.8,  z: -32, w: 3.6, h: 16.2, d: 3.6, tex: archTexA },
+      { x: 9.5,   z: -48, w: 2.8, h: 10.2, d: 2.8, tex: archTexB },
+      { x: 14.2,  z: -64, w: 3.8, h: 14.5, d: 3.8, tex: archTexA },
+      { x: 9.8,   z: -80, w: 3.2, h: 11.4, d: 3.2, tex: archTexB }
     ];
 
-    buildingSpecs.forEach((spec) => {
-      const mesh = createBuildingMesh(spec.w, spec.h, spec.d, spec.tex, spec.trim);
-      mesh.position.set(spec.x, 0, spec.z);
-      scene.add(mesh);
-      buildings.push({ mesh });
+    towerSpecs.forEach((sp) => {
+      const m = createSleekTower(sp.w, sp.h, sp.d, sp.tex);
+      m.position.set(sp.x, 0, sp.z);
+      scene.add(m);
+      buildings.push({ mesh: m });
     });
 
     // Forward & backward moving lights
     const forwardLights = [];
     const backwardLights = [];
-    const fwdGeo = new THREE.BoxGeometry(0.24, 0.22, 2.6);
-    const fwdMat = new THREE.MeshBasicMaterial({ color: 0x7dd3fc });
-    const bwdGeo = new THREE.BoxGeometry(0.24, 0.22, 2.6);
+    const fwdGeo = new THREE.BoxGeometry(0.18, 0.16, 2.4);
+    const fwdMat = new THREE.MeshBasicMaterial({ color: 0xe0f2fe });
+    const bwdGeo = new THREE.BoxGeometry(0.18, 0.16, 2.4);
     const bwdMat = new THREE.MeshBasicMaterial({ color: 0xf43f5e });
 
     for (let i = 0; i < 6; i++) {
       const fm = new THREE.Mesh(fwdGeo, fwdMat);
-      fm.position.set(-2.4 + (i % 2) * 0.95, 0.65, -76 + i * 15);
+      fm.position.set(-2.3 + (i % 2) * 0.9, 0.55, -82 + i * 16);
       scene.add(fm);
       forwardLights.push({ mesh: fm });
 
       const bm = new THREE.Mesh(bwdGeo, bwdMat);
-      bm.position.set(1.6 + (i % 2) * 0.95, 0.65, 14 - i * 15);
+      bm.position.set(1.5 + (i % 2) * 0.9, 0.55, 14 - i * 16);
       scene.add(bm);
       backwardLights.push({ mesh: bm });
     }
 
-    // Futuristic 3D Robot Character (replaces dinosaur)
-    const robot = new THREE.Group();
-    robot.position.set(0.25, 0, 3.6);
-    robot.rotation.y = 0.12;
+    // Sleek sculpted cyborg/android frame (curved capsules & tapered limbs instead of blocky boxes)
+    const bot = new THREE.Group();
+    bot.position.set(0.25, 0, 3.6);
+    bot.rotation.y = 0.12;
 
-    const armorMat = new THREE.MeshStandardMaterial({
-      color: 0xe2e8f0,
+    const titaniumMat = new THREE.MeshStandardMaterial({
+      color: 0xcbd5e1,
       roughness: 0.22,
-      metalness: 0.85
+      metalness: 0.9
     });
 
-    const darkFrameMat = new THREE.MeshStandardMaterial({
-      color: 0x1e293b,
-      roughness: 0.45,
-      metalness: 0.7
+    const carbonMat = new THREE.MeshStandardMaterial({
+      color: 0x0f172a,
+      roughness: 0.42,
+      metalness: 0.65
     });
 
-    const neonMat = new THREE.MeshStandardMaterial({
+    const glowMat = new THREE.MeshStandardMaterial({
       color: 0x38bdf8,
-      emissive: 0x0ea5e9,
-      emissiveIntensity: 1.4,
+      emissive: 0x0284c7,
+      emissiveIntensity: 1.35,
       roughness: 0.2
     });
 
-    const accentMat = new THREE.MeshStandardMaterial({
-      color: 0xf97316,
-      roughness: 0.35,
-      metalness: 0.5
-    });
-
-    // Pelvis / Hip block
-    const pelvis = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.42, 0.85), darkFrameMat);
+    // Tapered pelvis & spine
+    const pelvis = new THREE.Mesh(new THREE.CapsuleGeometry(0.36, 0.35, 8, 16), carbonMat);
+    pelvis.rotation.z = Math.PI / 2;
     pelvis.position.set(0, 1.72, 0);
-    robot.add(pelvis);
+    bot.add(pelvis);
 
-    // Upper torso group (leans & twists naturally while walking)
     const torsoGroup = new THREE.Group();
-    torsoGroup.position.set(0, 1.95, 0);
+    torsoGroup.position.set(0, 1.92, 0);
 
-    const chestArmor = new THREE.Mesh(new THREE.BoxGeometry(1.55, 1.35, 1.05), armorMat);
-    chestArmor.position.set(0, 0.68, 0);
-    torsoGroup.add(chestArmor);
+    // Sculpted chest shell
+    const chestPts = [
+      new THREE.Vector2(0.05, 0.0),
+      new THREE.Vector2(0.54, 0.25),
+      new THREE.Vector2(0.76, 0.78),
+      new THREE.Vector2(0.66, 1.25),
+      new THREE.Vector2(0.05, 1.42)
+    ];
+    const chestGeo = new THREE.LatheGeometry(chestPts, 24);
+    chestGeo.scale(1.12, 1.0, 0.72);
+    const chest = new THREE.Mesh(chestGeo, titaniumMat);
+    torsoGroup.add(chest);
 
-    const chestTrimL = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.15, 1.12), accentMat);
-    chestTrimL.position.set(0.68, 0.68, 0);
-    const chestTrimR = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.15, 1.12), accentMat);
-    chestTrimR.position.set(-0.68, 0.68, 0);
-    torsoGroup.add(chestTrimL, chestTrimR);
+    const coreRing = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.04, 12, 24), glowMat);
+    coreRing.position.set(0, 0.78, 0.52);
+    torsoGroup.add(coreRing);
 
-    // Glowing reactor core on chest
-    const coreMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.16, 20), neonMat);
-    coreMesh.rotation.x = Math.PI / 2;
-    coreMesh.position.set(0, 0.72, 0.54);
-    torsoGroup.add(coreMesh);
-
-    // Shoulder pauldrons
-    const pauldronGeo = new THREE.SphereGeometry(0.46, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.65);
-    const pauldronL = new THREE.Mesh(pauldronGeo, armorMat);
-    pauldronL.position.set(1.02, 1.25, 0);
-    pauldronL.rotation.z = -0.35;
-
-    const pauldronR = new THREE.Mesh(pauldronGeo, armorMat);
-    pauldronR.position.set(-1.02, 1.25, 0);
-    pauldronR.rotation.z = 0.35;
-    torsoGroup.add(pauldronL, pauldronR);
-
-    // Head + glowing visor
+    // Curved head & visor
     const headGroup = new THREE.Group();
-    headGroup.position.set(0, 1.56, 0.05);
+    headGroup.position.set(0, 1.52, 0.06);
 
-    const helmet = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.78, 0.92), armorMat);
-    helmet.position.set(0, 0.36, 0);
-    headGroup.add(helmet);
+    const headGeo = new THREE.SphereGeometry(0.42, 20, 18);
+    headGeo.scale(0.92, 1.05, 1.08);
+    const headMesh = new THREE.Mesh(headGeo, titaniumMat);
+    headMesh.position.set(0, 0.34, 0);
+    headGroup.add(headMesh);
 
-    const visor = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.22, 0.14), neonMat);
-    visor.position.set(0, 0.4, 0.44);
+    const visorGeo = new THREE.CapsuleGeometry(0.08, 0.44, 6, 12);
+    visorGeo.rotateZ(Math.PI / 2);
+    const visor = new THREE.Mesh(visorGeo, glowMat);
+    visor.position.set(0, 0.38, 0.41);
     headGroup.add(visor);
-
-    const antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.04, 0.55, 8), darkFrameMat);
-    antenna.position.set(0.34, 0.95, -0.1);
-    headGroup.add(antenna);
 
     torsoGroup.add(headGroup);
 
-    // Articulated arms
-    function buildArm(side) {
-      const shoulderPivot = new THREE.Group();
-      shoulderPivot.position.set(side * 1.04, 1.05, 0);
+    // Sleek articulated arms
+    function createSleekArm(side) {
+      const shoulder = new THREE.Group();
+      shoulder.position.set(side * 0.88, 1.12, 0);
 
-      const upperArm = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.15, 0.75, 12), darkFrameMat);
-      upperArm.position.set(0, -0.38, 0);
-      shoulderPivot.add(upperArm);
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 12), titaniumMat);
+      shoulder.add(cap);
 
-      const elbowPivot = new THREE.Group();
-      elbowPivot.position.set(0, -0.76, 0);
+      const upper = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.56, 6, 12), carbonMat);
+      upper.position.set(0, -0.38, 0);
+      shoulder.add(upper);
 
-      const forearm = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.72, 0.36), armorMat);
-      forearm.position.set(0, -0.36, 0.06);
-      elbowPivot.add(forearm);
+      const elbow = new THREE.Group();
+      elbow.position.set(0, -0.76, 0);
 
-      const handGlow = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.14, 0.26), neonMat);
-      handGlow.position.set(0, -0.74, 0.1);
-      elbowPivot.add(handGlow);
+      const fore = new THREE.Mesh(new THREE.CapsuleGeometry(0.12, 0.58, 6, 12), titaniumMat);
+      fore.position.set(0, -0.34, 0.05);
+      elbow.add(fore);
 
-      shoulderPivot.add(elbowPivot);
-      return { shoulder: shoulderPivot, elbow: elbowPivot };
+      shoulder.add(elbow);
+      return { shoulder, elbow };
     }
 
-    const armL = buildArm(1);
-    const armR = buildArm(-1);
+    const armL = createSleekArm(1);
+    const armR = createSleekArm(-1);
     torsoGroup.add(armL.shoulder, armR.shoulder);
 
-    robot.add(torsoGroup);
+    bot.add(torsoGroup);
 
-    // Articulated legs (hip -> knee -> ankle/foot)
-    function buildLeg(side) {
-      const hipPivot = new THREE.Group();
-      hipPivot.position.set(side * 0.42, 1.55, 0);
+    // Sleek articulated legs
+    function createSleekLeg(side) {
+      const hip = new THREE.Group();
+      hip.position.set(side * 0.38, 1.58, 0);
 
-      const thigh = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.76, 0.46), armorMat);
+      const thigh = new THREE.Mesh(new THREE.CapsuleGeometry(0.21, 0.58, 8, 14), titaniumMat);
       thigh.position.set(0, -0.38, 0);
-      hipPivot.add(thigh);
+      hip.add(thigh);
 
-      const kneePivot = new THREE.Group();
-      kneePivot.position.set(0, -0.76, 0);
+      const knee = new THREE.Group();
+      knee.position.set(0, -0.78, 0);
 
-      const kneeCap = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.46, 12), neonMat);
-      kneeCap.rotation.z = Math.PI / 2;
-      kneePivot.add(kneeCap);
-
-      const shin = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.76, 0.42), darkFrameMat);
+      const shin = new THREE.Mesh(new THREE.CapsuleGeometry(0.17, 0.62, 8, 14), carbonMat);
       shin.position.set(0, -0.38, 0);
-      kneePivot.add(shin);
+      knee.add(shin);
 
-      const foot = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.22, 0.78), armorMat);
+      const foot = new THREE.Mesh(new THREE.CapsuleGeometry(0.12, 0.52, 6, 12), titaniumMat);
+      foot.rotation.x = Math.PI / 2;
       foot.position.set(0, -0.78, 0.14);
-      kneePivot.add(foot);
+      knee.add(foot);
 
-      hipPivot.add(kneePivot);
-      return { hip: hipPivot, knee: kneePivot };
+      hip.add(knee);
+      return { hip, knee };
     }
 
-    const legL = buildLeg(1);
-    const legR = buildLeg(-1);
-    robot.add(legL.hip, legR.hip);
+    const legL = createSleekLeg(1);
+    const legR = createSleekLeg(-1);
+    bot.add(legL.hip, legR.hip);
 
-    scene.add(robot);
+    scene.add(bot);
 
     // Optional external GLB model override if ./assets/robot.glb exists
     let customRobot = null;
@@ -535,7 +533,7 @@
           customRobot.scale.setScalar(4.0 / maxDim);
           customRobot.position.set(0.25, 0, 3.6);
           customRobot.rotation.y = 0.12;
-          scene.remove(robot);
+          scene.remove(bot);
           scene.add(customRobot);
 
           if (gltf.animations && gltf.animations.length > 0) {
@@ -586,7 +584,7 @@
       const walkSpeed = 5.2;
       const lightSpeed = 11.5;
 
-      gridHelper.position.z = (elapsed * walkSpeed) % (160 / 80);
+      gridHelper.position.z = (elapsed * walkSpeed) % (180 / 96);
 
       laneStripes.forEach((item) => {
         const totalTrack = stripeCount * stripeSpacing;
@@ -606,50 +604,50 @@
       forwardLights.forEach((fl) => {
         fl.mesh.position.z += lightSpeed * dt;
         if (fl.mesh.position.z > 16) {
-          fl.mesh.position.z = -80;
+          fl.mesh.position.z = -84;
         }
       });
 
       backwardLights.forEach((bl) => {
         bl.mesh.position.z -= lightSpeed * dt;
-        if (bl.mesh.position.z < -80) {
+        if (bl.mesh.position.z < -84) {
           bl.mesh.position.z = 16;
         }
       });
 
       if (customMixer) {
         customMixer.update(dt);
-      } else if (robot.parent) {
+      } else if (bot.parent) {
         const step = elapsed * 4.4;
         const sL = Math.sin(step);
         const sR = Math.sin(step + Math.PI);
 
-        legL.hip.rotation.x = sL * 0.42;
-        legL.knee.rotation.x = Math.max(0, -Math.cos(step)) * 0.55;
+        legL.hip.rotation.x = sL * 0.4;
+        legL.knee.rotation.x = Math.max(0, -Math.cos(step)) * 0.52;
 
-        legR.hip.rotation.x = sR * 0.42;
-        legR.knee.rotation.x = Math.max(0, -Math.cos(step + Math.PI)) * 0.55;
+        legR.hip.rotation.x = sR * 0.4;
+        legR.knee.rotation.x = Math.max(0, -Math.cos(step + Math.PI)) * 0.52;
 
-        armL.shoulder.rotation.x = -sL * 0.34;
-        armL.elbow.rotation.x = -Math.max(0, Math.cos(step)) * 0.35;
+        armL.shoulder.rotation.x = -sL * 0.32;
+        armL.elbow.rotation.x = -Math.max(0, Math.cos(step)) * 0.32;
 
-        armR.shoulder.rotation.x = -sR * 0.34;
-        armR.elbow.rotation.x = -Math.max(0, Math.cos(step + Math.PI)) * 0.35;
+        armR.shoulder.rotation.x = -sR * 0.32;
+        armR.elbow.rotation.x = -Math.max(0, Math.cos(step + Math.PI)) * 0.32;
 
-        torsoGroup.rotation.y = Math.sin(step) * 0.08;
+        torsoGroup.rotation.y = Math.sin(step) * 0.07;
         torsoGroup.rotation.x = 0.06;
-        headGroup.rotation.y = Math.cos(step * 0.5) * 0.12;
+        headGroup.rotation.y = Math.cos(step * 0.5) * 0.1;
 
-        robot.position.y = Math.abs(Math.sin(step)) * 0.09;
-        robot.position.x = 0.25 + Math.sin(elapsed * 0.45) * 0.45;
-        coreLight.position.set(robot.position.x, 2.7 + robot.position.y, robot.position.z + 0.8);
+        bot.position.y = Math.abs(Math.sin(step)) * 0.08;
+        bot.position.x = 0.25 + Math.sin(elapsed * 0.45) * 0.4;
+        coreLight.position.set(bot.position.x, 2.7 + bot.position.y, bot.position.z + 0.8);
       }
 
       const targetCamX = pointerX * 1.5;
-      const targetCamY = 3.9 - pointerY * 0.55;
+      const targetCamY = 3.8 - pointerY * 0.55;
       camera.position.x += (targetCamX - camera.position.x) * 0.04;
       camera.position.y += (targetCamY - camera.position.y) * 0.04;
-      camera.lookAt(0, 2.1, -5);
+      camera.lookAt(0, 2.1, -6);
 
       renderer.render(scene, camera);
     }
@@ -659,6 +657,7 @@
   </script>
 </body>
 </html>
+
 
 
 

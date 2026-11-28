@@ -1,7 +1,7 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="8" />
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title id="page-title">App</title>
   <link rel="stylesheet" href="style.css" />
@@ -16,7 +16,10 @@
     <div class="topic-list" id="topic-list"></div>
 
     <div class="detail-box">
-      <img id="topic-image" class="topic-img" alt="" />
+      <div class="media-row">
+        <img id="topic-image" class="topic-img" alt="" />
+        <canvas id="view-3d" class="box-3d" width="320" height="170"></canvas>
+      </div>
       <h2 id="topic-title"></h2>
       <p class="subtitle" id="topic-subtitle"></p>
       <p id="topic-desc"></p>

@@ -3,33 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title id="page-title">App</title>
+  <title id="page-title">KOBBEDU</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <h1 id="brand-name"></h1>
-    <p id="brand-tagline"></p>
-    <a href="app/index.html" id="open-app-link" style="display:inline-block;margin-top:8px;padding:6px 12px;background:#2563eb;color:#ffffff;text-decoration:none;border-radius:6px;font-size:0.85rem;">Open App View</a>
-</header>
-
-  <main>
-    <div class="topic-list" id="topic-list"></div>
-
-    <div class="detail-box">
-      <div class="media-row">
-        <img id="topic-image" class="topic-img" alt="" />
-        <canvas id="view-3d" class="box-3d" width="320" height="170"></canvas>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-box">
+        <h1 id="brand-name"></h1>
+        <p id="brand-tagline"></p>
       </div>
-      <h2 id="topic-title"></h2>
-      <p class="subtitle" id="topic-subtitle"></p>
-      <p id="topic-desc"></p>
-      <ul id="topic-points"></ul>
+      <a href="app/index.html" id="open-app-link" class="app-switch-btn">Mobile App View</a>
     </div>
+  </header>
 
-    <div class="updates-box">
-      <h2>App Updates</h2>
-      <div id="updates-list"></div>
+  <main class="hub-container">
+    <div class="hub-grid">
+      <div class="hub-main">
+        <nav class="tabs" id="tabs" aria-label="Topics"></nav>
+
+        <section class="panel topic-panel">
+          <canvas id="scene3d" width="520" height="220"></canvas>
+          <div class="topic-meta">
+            <h2 id="topic-title"></h2>
+            <p class="sub" id="topic-subtitle"></p>
+            <p id="topic-description"></p>
+            <ul id="topic-points"></ul>
+          </div>
+        </section>
+      </div>
+
+      <aside class="hub-side">
+        <section class="panel updates-panel">
+          <h2>App Updates</h2>
+          <div id="updates-list"></div>
+        </section>
+      </aside>
     </div>
   </main>
 
@@ -38,4 +47,3 @@
   <script src="app.js"></script>
 </body>
 </html>
-

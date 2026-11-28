@@ -3,49 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title id="doc-title">Loading...</title>
+  <title id="page-title">App</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header>
-    <div class="brand">
-      <div class="brand-badge" id="brand-initial">K</div>
-      <div>
-        <h1 id="brand-name">KOBBEDU</h1>
-        <span id="brand-tagline">LEARN IN 3D & AR</span>
-      </div>
-    </div>
-    <button class="ar-btn" id="toggle-ar">Start Camera AR</button>
+    <h1 id="brand-name"></h1>
+    <p id="brand-tagline"></p>
   </header>
 
   <main>
-    <section class="hero">
-      <h2>Interactive 3D & AR Learning</h2>
-      <p>किसी भी विषय को 3D में घुमाकर देखें या लाइव कैमरा AR मोड में अपने सामने लाएँ।</p>
-    </section>
+    <div class="topic-list" id="topic-list"></div>
 
-    <section class="workspace">
-      <div class="viewer-box">
-        <div class="stage">
-          <video id="ar-camera" autoplay playsinline></video>
-          <canvas id="scene3d"></canvas>
-        </div>
-        <div class="controls">
-          <button id="btn-rotate">Auto Rotate: ON</button>
-          <button id="btn-zoom-in">Zoom +</button>
-          <button id="btn-zoom-out">Zoom -</button>
-        </div>
-      </div>
-
-      <div class="info-box">
-        <span class="tag" id="mod-category">Category</span>
-        <h3 id="mod-title">Topic Title</h3>
-        <p id="mod-summary" style="color: #94A3B8;">Summary</p>
-        <ul class="facts" id="mod-facts"></ul>
-      </div>
-    </section>
-
-    <section class="cards-grid" id="cards-container"></section>
+    <div class="detail-box">
+      <h2 id="topic-title"></h2>
+      <p class="subtitle" id="topic-subtitle"></p>
+      <p id="topic-desc"></p>
+      <ul id="topic-points"></ul>
+    </div>
   </main>
 
   <script src="config.js"></script>

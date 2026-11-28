@@ -1,187 +1,221 @@
-﻿document.getElementById("page-title").textContent = APP_CONFIG.brandName;
-document.getElementById("brand-name").textContent = APP_CONFIG.brandName;
-document.getElementById("brand-tagline").textContent = APP_CONFIG.tagline;
-
-let activeIndex = 0;
-let rot = 0;
-
-const canvas3d = document.getElementById("view-3d");
-const ctx3d = canvas3d.getContext("2d");
-
-function renderButtons() {
-  const list = document.getElementById("topic-list");
-  list.innerHTML = "";
-
-  TOPICS.forEach((topic, index) => {
-    const btn = document.createElement("button");
-    btn.className = `topic-btn ${index === activeIndex ? "active" : ""}`;
-    btn.textContent = topic.title;
-    btn.onclick = () => {
-      activeIndex = index;
-      renderButtons();
-      renderDetail();
-    };
-    list.appendChild(btn);
-  });
-}
-
-function renderDetail() {
-  const topic = TOPICS[activeIndex];
-  const imgEl = document.getElementById("topic-image");
-
-  if (topic.image) {
-    imgEl.src = topic.image;
-    imgEl.alt = topic.title;
-    imgEl.style.display = "block";
-    imgEl.onerror = () => {
-      imgEl.style.display = "none";
-    };
-  } else {
-    imgEl.style.display = "none";
-  }
-
-  document.getElementById("topic-title").textContent = topic.title;
-  document.getElementById("topic-subtitle").textContent = topic.subtitle;
-  document.getElementById("topic-desc").textContent = topic.description;
-
-  const ul = document.getElementById("topic-points");
-  ul.innerHTML = topic.points.map((point) => `<li>${point}</li>`).join("");
-}
-
-function renderUpdates() {
-  const container = document.getElementById("updates-list");
-  container.innerHTML = APP_UPDATES.map(
-    (item) => `
-      <div class="update-item">
-        <strong>${item.version}</strong>
-        <div class="update-meta">${item.date}</div>
-        <p>${item.note}</p>
-      </div>
-    `
-  ).join("");
-}
-
-function project3D([x, y, z], scale) {
-  const cosY = Math.cos(rot);
-  const sinY = Math.sin(rot);
-  const cosX = Math.cos(rot * 0.6);
-  const sinX = Math.sin(rot * 0.6);
-
-  const rx = x * cosY - z * sinY;
-  const rz1 = x * sinY + z * cosY;
-
-  const ry = y * cosX - rz1 * sinX;
-  const rz2 = y * sinX + rz1 * cosX;
-
-  const depth = 1 + rz2 * 0.25;
-  return [rx * scale * depth, ry * scale * depth];
-}
-
-function drawWireframe(vertices, edges, scale, color) {
-  const pts = vertices.map((v) => project3D(v, scale));
-  ctx3d.strokeStyle = color;
-  ctx3d.lineWidth = 2;
-
-  edges.forEach(([a, b]) => {
-    ctx3d.beginPath();
-    ctx3d.moveTo(pts[a][0], pts[a][1]);
-    ctx3d.lineTo(pts[b][0], pts[b][1]);
-    ctx3d.stroke();
-  });
-}
-
-function drawSolarOrbit() {
-  // Sun
-  ctx3d.beginPath();
-  ctx3d.arc(0, 0, 14, 0, Math.PI * 2);
-  ctx3d.fillStyle = "#facc15";
-  ctx3d.fill();
-
-  // Two tilted orbit rings + orbiting dots
-  const orbits = [
-    { rx: 42, ry: 16, tilt: -0.25, speed: 1.5, r: 4, color: "#60a5fa" },
-    { rx: 68, ry: 26, tilt: 0.2, speed: -1.0, r: 5, color: "#34d399" }
+﻿(function () {
+  const fallbackTopics = [
+    {
+      id: "solar-system",
+      title: "Solar System",
+      subtitle: "Space & Planets",
+      description: "Basic concepts about the Sun and the planets orbiting it.",
+      points: [
+        "The Sun sits at the center of our solar system.",
+        "Earth is the third planet from the Sun and supports life."
+      ],
+      quiz: {
+        question: "Which planet is third from the Sun?",
+        options: ["Mars", "Earth", "Venus"],
+        answer: "Earth"
+      }
+    },
+    {
+      id: "human-body",
+      title: "Human Body",
+      subtitle: "Systems & Organs",
+      description: "How major body systems work together to keep us active and healthy.",
+      points: [
+        "The heart pumps blood throughout the body.",
+        "Lungs help bring oxygen in and release carbon dioxide."
+      ],
+      quiz: {
+        question: "Which organ pumps blood through the body?",
+        options: ["Lungs", "Heart", "Stomach"],
+        answer: "Heart"
+      }
+    },
+    {
+      id: "basic-geometry",
+      title: "Basic Geometry",
+      subtitle: "Shapes, Angles & Area",
+      description: "Everyday shapes and how their angles and sides relate.",
+      points: [
+        "A triangle has three sides and three angles.",
+        "A square has four equal sides and four right angles."
+      ],
+      quiz: {
+        question: "How many sides does a triangle have?",
+        options: ["Three", "Four", "Five"],
+        answer: "Three"
+      }
+    },
+    {
+      id: "water-cycle",
+      title: "Water Cycle",
+      subtitle: "Evaporation, Clouds & Rain",
+      description: "How water continuously moves between oceans, air, and land.",
+      points: [
+        "Heat from the Sun causes evaporation from water bodies.",
+        "Water vapor cools to form clouds and returns as rain."
+      ],
+      quiz: {
+        question: "What happens when water vapor cools in the sky?",
+        options: ["It forms clouds", "It disappears", "It turns into rock"],
+        answer: "It forms clouds"
+      }
+    }
   ];
 
-  orbits.forEach((o) => {
-    ctx3d.save();
-    ctx3d.rotate(o.tilt);
+  const fallbackUpdates = [
+    {
+      version: "v0.2.0 - Clean Hub & Quick Checks",
+      date: "November 2026",
+      note: "Refreshed layout with structured cards, topic quick-checks, and mobile app link."
+    },
+    {
+      version: "v0.1.0 - Web Base",
+      date: "November 2026",
+      note: "Started the web hub with topic switching and brand config."
+    }
+  ];
 
-    ctx3d.beginPath();
-    ctx3d.ellipse(0, 0, o.rx, o.ry, 0, 0, Math.PI * 2);
-    ctx3d.strokeStyle = "rgba(148, 163, 184, 0.55)";
-    ctx3d.lineWidth = 1.5;
-    ctx3d.stroke();
+  const brandNameEl = document.getElementById("brand-name");
+  const brandTaglineEl = document.getElementById("brand-tagline");
+  const pageTitleEl = document.getElementById("page-title");
 
-    const px = Math.cos(rot * o.speed) * o.rx;
-    const py = Math.sin(rot * o.speed) * o.ry;
-    ctx3d.beginPath();
-    ctx3d.arc(px, py, o.r, 0, Math.PI * 2);
-    ctx3d.fillStyle = o.color;
-    ctx3d.fill();
-
-    ctx3d.restore();
-  });
-}
-
-function drawLight3D() {
-  ctx3d.clearRect(0, 0, canvas3d.width, canvas3d.height);
-  const cx = canvas3d.width / 2;
-  const cy = canvas3d.height / 2;
-  const shape = TOPICS[activeIndex]?.shape3d || "cube";
-
-  ctx3d.save();
-  ctx3d.translate(cx, cy);
-
-  if (shape === "orbit") {
-    drawSolarOrbit();
-  } else if (shape === "octa") {
-    const verts = [
-      [0, 1.3, 0],
-      [1, 0, 0],
-      [0, 0, 1],
-      [-1, 0, 0],
-      [0, 0, -1],
-      [0, -1.3, 0]
-    ];
-    const edges = [
-      [0,1],[0,2],[0,3],[0,4],
-      [5,1],[5,2],[5,3],[5,4],
-      [1,2],[2,3],[3,4],[4,1]
-    ];
-    drawWireframe(verts, edges, 36, "#f87171");
-  } else if (shape === "pyramid") {
-    const verts = [
-      [0, -1.2, 0],
-      [-1, 1, -1],
-      [1, 1, -1],
-      [1, 1, 1],
-      [-1, 1, 1]
-    ];
-    const edges = [
-      [0,1],[0,2],[0,3],[0,4],
-      [1,2],[2,3],[3,4],[4,1]
-    ];
-    drawWireframe(verts, edges, 34, "#38bdf8");
-  } else {
-    const verts = [
-      [-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1],
-      [-1, -1, 1],  [1, -1, 1],  [1, 1, 1],  [-1, 1, 1]
-    ];
-    const edges = [
-      [0,1],[1,2],[2,3],[3,0],
-      [4,5],[5,6],[6,7],[7,4],
-      [0,4],[1,5],[2,6],[3,7]
-    ];
-    drawWireframe(verts, edges, 34, "#60a5fa");
+  if (typeof BRAND_CONFIG !== "undefined" && BRAND_CONFIG) {
+    if (brandNameEl && BRAND_CONFIG.name) brandNameEl.textContent = BRAND_CONFIG.name;
+    if (brandTaglineEl && BRAND_CONFIG.tagline) brandTaglineEl.textContent = BRAND_CONFIG.tagline;
+    if (pageTitleEl && BRAND_CONFIG.name) pageTitleEl.textContent = BRAND_CONFIG.name + " — Learning Hub";
   }
 
-  ctx3d.restore();
-  rot += 0.02;
-  requestAnimationFrame(drawLight3D);
-}
+  const topics =
+    typeof TOPICS !== "undefined" && Array.isArray(TOPICS) && TOPICS.length > 0
+      ? TOPICS
+      : fallbackTopics;
 
-renderButtons();
-renderDetail();
-renderUpdates();
-drawLight3D();
+  const updates =
+    typeof APP_UPDATES !== "undefined" && Array.isArray(APP_UPDATES) && APP_UPDATES.length > 0
+      ? APP_UPDATES
+      : fallbackUpdates;
+
+  const tabsEl = document.getElementById("tabs");
+  const titleEl = document.getElementById("topic-title");
+  const subtitleEl = document.getElementById("topic-subtitle");
+  const descEl = document.getElementById("topic-description");
+  const pointsEl = document.getElementById("topic-points");
+  const visualTagEl = document.getElementById("visual-tag");
+  const quizQEl = document.getElementById("quiz-question");
+  const quizOptionsEl = document.getElementById("quiz-options");
+  const quizFeedbackEl = document.getElementById("quiz-feedback");
+  const updatesListEl = document.getElementById("updates-list");
+
+  let activeIndex = 0;
+
+  function renderQuiz(topic, index) {
+    if (!quizQEl || !quizOptionsEl || !quizFeedbackEl) return;
+    const qData =
+      topic.quiz ||
+      (fallbackTopics[index % fallbackTopics.length] &&
+        fallbackTopics[index % fallbackTopics.length].quiz);
+
+    quizFeedbackEl.textContent = "";
+    quizOptionsEl.innerHTML = "";
+
+    if (!qData) {
+      quizQEl.textContent = "Ready to review the key points above.";
+      return;
+    }
+
+    quizQEl.textContent = qData.question;
+    qData.options.forEach(function (opt) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "quiz-opt-btn";
+      btn.textContent = opt;
+      btn.addEventListener("click", function () {
+        const allBtns = quizOptionsEl.querySelectorAll(".quiz-opt-btn");
+        allBtns.forEach(function (b) {
+          b.classList.remove("correct", "wrong");
+        });
+        if (opt === qData.answer) {
+          btn.classList.add("correct");
+          quizFeedbackEl.textContent = "Correct! Nice work.";
+        } else {
+          btn.classList.add("wrong");
+          quizFeedbackEl.textContent = "Not quite — try another option.";
+        }
+      });
+      quizOptionsEl.appendChild(btn);
+    });
+  }
+
+  function renderTopic(index) {
+    activeIndex = index;
+    const topic = topics[index];
+    if (!topic) return;
+
+    if (tabsEl) {
+      const buttons = tabsEl.querySelectorAll("button");
+      buttons.forEach(function (btn, i) {
+        btn.classList.toggle("active", i === index);
+      });
+    }
+
+    if (visualTagEl) visualTagEl.textContent = (topic.title || "TOPIC").toUpperCase();
+    if (titleEl) titleEl.textContent = topic.title || "";
+    if (subtitleEl) subtitleEl.textContent = topic.subtitle || "";
+    if (descEl) descEl.textContent = topic.description || topic.summary || "";
+
+    if (pointsEl) {
+      pointsEl.innerHTML = "";
+      const pts = Array.isArray(topic.points) ? topic.points : [];
+      pts.forEach(function (pt) {
+        const li = document.createElement("li");
+        li.textContent = pt;
+        pointsEl.appendChild(li);
+      });
+    }
+
+    renderQuiz(topic, index);
+  }
+
+  function renderTabs() {
+    if (!tabsEl) return;
+    tabsEl.innerHTML = "";
+    topics.forEach(function (topic, idx) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tab-btn" + (idx === activeIndex ? " active" : "");
+      btn.textContent = topic.title || "Topic " + (idx + 1);
+      btn.addEventListener("click", function () {
+        renderTopic(idx);
+      });
+      tabsEl.appendChild(btn);
+    });
+  }
+
+  function renderUpdates() {
+    if (!updatesListEl) return;
+    updatesListEl.innerHTML = "";
+    updates.forEach(function (item) {
+      const row = document.createElement("div");
+      row.className = "update-row";
+
+      const title = document.createElement("strong");
+      title.textContent = item.version || "Update";
+
+      const date = document.createElement("div");
+      date.className = "update-date";
+      date.textContent = item.date || "";
+
+      const note = document.createElement("p");
+      note.textContent = item.note || "";
+
+      row.appendChild(title);
+      if (item.date) row.appendChild(date);
+      row.appendChild(note);
+      updatesListEl.appendChild(row);
+    });
+  }
+
+  renderTabs();
+  renderTopic(0);
+  renderUpdates();
+})();

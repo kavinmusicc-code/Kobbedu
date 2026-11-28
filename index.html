@@ -3,44 +3,92 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title id="page-title">KOBBEDU</title>
+  <title id="page-title">KOBBEDU — Learn Visually</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <div class="brand-box">
-        <h1 id="brand-name"></h1>
-        <p id="brand-tagline"></p>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <h1 id="brand-name">KOBBEDU</h1>
+        <p id="brand-tagline">Visual &amp; Interactive Learning Hub</p>
       </div>
-      <a href="app/index.html" id="open-app-link" class="app-switch-btn">Mobile App View</a>
+      <a href="app/index.html" id="open-app-link" class="btn btn-primary">Mobile App View</a>
     </div>
   </header>
 
-  <main class="hub-container">
-    <div class="hub-grid">
-      <div class="hub-main">
-        <nav class="tabs" id="tabs" aria-label="Topics"></nav>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="pill">INTERACTIVE LEARNING PLATFORM</span>
+        <h2>Learn Big Concepts Through Clean Visuals &amp; Quick Checks</h2>
+        <p>Lightweight, fast, and focused on clarity — explore core topics, test your understanding, and switch to the mobile app view anytime.</p>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric">
+          <strong>4+</strong>
+          <span>Topics</span>
+        </div>
+        <div class="metric">
+          <strong>Fast</strong>
+          <span>Zero Heavy Assets</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <section class="panel topic-panel">
-          <canvas id="scene3d" width="520" height="220"></canvas>
-          <div class="topic-meta">
-            <h2 id="topic-title"></h2>
-            <p class="sub" id="topic-subtitle"></p>
-            <p id="topic-description"></p>
-            <ul id="topic-points"></ul>
+  <main class="container workspace">
+    <div class="layout-grid">
+      <div class="main-col">
+        <div class="section-head">
+          <span class="eyebrow">TOPICS</span>
+          <nav id="tabs" class="tabs" aria-label="Learning Topics"></nav>
+        </div>
+
+        <article class="card topic-card">
+          <div id="visual-stage" class="visual-stage" aria-hidden="true">
+            <div class="pulse-ring"></div>
+            <span id="visual-tag" class="visual-tag">SOLAR SYSTEM</span>
           </div>
-        </section>
+
+          <div class="topic-content">
+            <h2 id="topic-title">Solar System</h2>
+            <p id="topic-subtitle" class="sub">Space &amp; Planets</p>
+            <p id="topic-description" class="desc"></p>
+            <ul id="topic-points" class="points"></ul>
+          </div>
+
+          <div id="quiz-box" class="quiz-box">
+            <span class="eyebrow">QUICK CHECK</span>
+            <p id="quiz-question" class="quiz-q"></p>
+            <div id="quiz-options" class="quiz-options"></div>
+            <p id="quiz-feedback" class="quiz-feedback"></p>
+          </div>
+        </article>
       </div>
 
-      <aside class="hub-side">
-        <section class="panel updates-panel">
+      <aside class="side-col">
+        <section class="card updates-card">
+          <span class="eyebrow">RELEASE LOG</span>
           <h2>App Updates</h2>
-          <div id="updates-list"></div>
+          <div id="updates-list" class="updates-list"></div>
         </section>
       </aside>
     </div>
   </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>KOBBEDU</strong>
+        <p>Clean, lightweight educational hub</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Web Hub</a>
+        <a href="app/index.html">Mobile App View</a>
+      </div>
+    </div>
+  </footer>
 
   <script src="config.js"></script>
   <script src="data.js"></script>

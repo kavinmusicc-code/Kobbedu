@@ -99,7 +99,7 @@ body {
   height: 92vh;
   max-height: 820px;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   background: #0f3b70;
 }
 
@@ -127,21 +127,21 @@ body {
 .hero-stage {
   position: relative;
   z-index: 2;
-  padding: 56px 28px;
+  padding: 0 28px 46px 28px;
 }
 
 .hero-copy {
-  max-width: 470px;
+  max-width: 450px;
 }
 
 .hero-display {
-  font-size: clamp(3.2rem, 5.4vw, 5.1rem);
+  font-size: clamp(3.1rem, 5.2vw, 4.9rem);
   line-height: 0.95;
   font-weight: 900;
   letter-spacing: -0.02em;
   color: #ffffff;
   text-transform: uppercase;
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 
 .hero-display span {
@@ -150,22 +150,24 @@ body {
 
 .hero-copy p {
   color: #f1f5f9;
-  font-size: 1rem;
-  line-height: 1.55;
-  margin-bottom: 22px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 16px;
 }
 
 .hero-cta-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 18px;
+  padding: 8px 14px;
   border-radius: 3px;
   border: 1px solid rgba(255, 255, 255, 0.88);
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(15, 23, 42, 0.65);
   color: #ffffff;
   text-decoration: none;
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.8px;
   text-transform: uppercase;
@@ -185,14 +187,14 @@ body {
 
 .wwd-grid {
   display: grid;
-  grid-template-columns: minmax(320px, 0.92fr) minmax(0, 1.38fr);
-  gap: 54px;
+  grid-template-columns: minmax(310px, 0.88fr) minmax(0, 1.42fr);
+  gap: 52px;
   align-items: start;
 }
 
 .wwd-kicker {
   display: block;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.9px;
   color: #64748b;
@@ -201,7 +203,7 @@ body {
 }
 
 .wwd-left h2 {
-  font-size: clamp(2.15rem, 3.3vw, 3.05rem);
+  font-size: clamp(2.15rem, 3.25vw, 3rem);
   line-height: 1.08;
   font-weight: 900;
   letter-spacing: -0.02em;
@@ -210,7 +212,7 @@ body {
 }
 
 .wwd-accent {
-  font-size: clamp(1.85rem, 2.8vw, 2.6rem);
+  font-size: clamp(1.85rem, 2.75vw, 2.55rem);
   line-height: 1.12;
   font-weight: 900;
   letter-spacing: -0.02em;
@@ -223,20 +225,20 @@ body {
   font-size: 1rem;
   line-height: 1.65;
   color: #475569;
-  max-width: 440px;
+  max-width: 420px;
 }
 
 .wwd-cta-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 20px;
+  gap: 7px;
+  margin-top: 22px;
   background: #14181f;
   color: #ffffff;
   text-decoration: none;
   font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.7px;
+  letter-spacing: 0.8px;
   text-transform: uppercase;
   padding: 9px 15px;
   border-radius: 3px;
@@ -249,14 +251,15 @@ body {
 .wwd-right-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 22px;
 }
 
 .wwd-tile {
   background: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 6px;
-  padding: 16px 14px;
+  padding: 18px 16px;
+  min-height: 146px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -266,22 +269,23 @@ body {
 }
 
 .wwd-icon {
-  font-size: 1.45rem;
+  font-size: 1.35rem;
   color: #2563eb;
   margin-bottom: 10px;
   line-height: 1;
 }
 
 .wwd-tile h4 {
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   font-weight: 800;
+  line-height: 1.28;
   color: #1e293b;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .wwd-tile p {
-  font-size: 0.86rem;
-  line-height: 1.5;
+  font-size: 0.82rem;
+  line-height: 1.48;
   color: #64748b;
 }
 
@@ -602,4 +606,6 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+
 

@@ -23,6 +23,19 @@ function renderButtons() {
 
 function renderDetail() {
   const topic = TOPICS[activeIndex];
+  const imgEl = document.getElementById("topic-image");
+
+  if (topic.image) {
+    imgEl.src = topic.image;
+    imgEl.alt = topic.title;
+    imgEl.style.display = "block";
+    imgEl.onerror = () => {
+      imgEl.style.display = "none";
+    };
+  } else {
+    imgEl.style.display = "none";
+  }
+
   document.getElementById("topic-title").textContent = topic.title;
   document.getElementById("topic-subtitle").textContent = topic.subtitle;
   document.getElementById("topic-desc").textContent = topic.description;

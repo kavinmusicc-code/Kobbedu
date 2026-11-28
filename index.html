@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kobbedu — Learn in 3D & AR</title>
+  <title id="page-title">Loading...</title>
   <style>
     * {
       box-sizing: border-box;
@@ -77,15 +77,22 @@
       <path d="M172 115 V208 M232 118 L178 162 L235 206"
             stroke="url(#kGrad)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
 
-      <text x="200" y="305" text-anchor="middle" fill="#FFFFFF"
-            font-size="38" font-weight="800" letter-spacing="4">
-        KOBBEDU
-      </text>
-      <text x="200" y="335" text-anchor="middle" fill="#94A3B8"
-            font-size="14" font-weight="600" letter-spacing="2">
-        LEARN IN 3D &amp; AR
-      </text>
+      <text id="logo-name" x="200" y="305" text-anchor="middle" fill="#FFFFFF"
+            font-size="38" font-weight="800" letter-spacing="4"></text>
+      <text id="logo-tagline" x="200" y="335" text-anchor="middle" fill="#94A3B8"
+            font-size="14" font-weight="600" letter-spacing="2"></text>
     </svg>
   </div>
+
+  <script>
+    const BRAND = {
+      name: "KOBBEDU",
+      tagline: "LEARN IN 3D & AR"
+    };
+
+    document.getElementById("page-title").textContent = `${BRAND.name} — ${BRAND.tagline}`;
+    document.getElementById("logo-name").textContent = BRAND.name;
+    document.getElementById("logo-tagline").textContent = BRAND.tagline;
+  </script>
 </body>
 </html>

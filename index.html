@@ -164,7 +164,7 @@
     </div>
   </footer>
 
-                                  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+                                    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
   <script>
   (function () {
     const yearEl = document.getElementById("copyright-year");
@@ -186,60 +186,80 @@
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.22;
+    renderer.toneMappingExposure = 1.25;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x06162c);
-    scene.fog = new THREE.FogExp2(0x0a2344, 0.0042);
+    scene.background = new THREE.Color(0x040d1c);
+    scene.fog = new THREE.FogExp2(0x071933, 0.0028);
 
-    const camera = new THREE.PerspectiveCamera(38, 21 / 9, 0.1, 240);
-    camera.position.set(0, 0.3, 11.2);
+    const camera = new THREE.PerspectiveCamera(38, 21 / 9, 0.1, 300);
+    camera.position.set(0, 0.35, 11.4);
     camera.lookAt(0, 0, 0);
 
-    // Low ambient/hemisphere fill so night side stays deep while sun side is bright
-    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x020611, 0.45);
+    // Subtle ambient fill so night side city lights pop cleanly
+    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x020611, 0.42);
     scene.add(hemiLight);
 
-    // Fixed solar direction to create realistic day/night shadow across rotating continents
-    const sunLight = new THREE.DirectionalLight(0xfffbeb, 3.1);
+    const sunLight = new THREE.DirectionalLight(0xfffbeb, 3.15);
     sunLight.position.set(14, 6, 9);
     scene.add(sunLight);
 
-    const subtleNightRim = new THREE.DirectionalLight(0x1d4ed8, 0.55);
-    subtleNightRim.position.set(-12, -3, -8);
-    scene.add(subtleNightRim);
+    const nightRim = new THREE.DirectionalLight(0x2563eb, 0.6);
+    nightRim.position.set(-12, -4, -8);
+    scene.add(nightRim);
 
-    function createRealisticEarthTextures() {
+    // Starfield around Earth
+    const starCount = 1400;
+    const starPositions = new Float32Array(starCount * 3);
+    for (let i = 0; i < starCount; i++) {
+      const r = 45 + ((i * 37) % 110);
+      const theta = ((i * 1.6180339) % 1) * Math.PI * 2;
+      const phi = Math.acos(1 - 2 * (((i * 0.7548776) % 1)));
+      starPositions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      starPositions[i * 3 + 1] = r * Math.cos(phi);
+      starPositions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+    }
+    const starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute("position", new THREE.BufferAttribute(starPositions, 3));
+    const starMat = new THREE.PointsMaterial({
+      color: 0xe0f2fe,
+      size: 0.42,
+      transparent: true,
+      opacity: 0.85,
+      sizeAttenuation: true
+    });
+    const stars = new THREE.Points(starGeo, starMat);
+    scene.add(stars);
+
+    function createEarthWithCities() {
+      const wTex = 1024;
+      const hTex = 512;
+
       const c = document.createElement("canvas");
-      c.width = 1024;
-      c.height = 512;
+      c.width = wTex;
+      c.height = hTex;
       const g = c.getContext("2d");
 
-      // Deep ocean gradient from poles to equator
-      const oceanGrad = g.createLinearGradient(0, 0, 0, 512);
+      // Ocean gradient
+      const oceanGrad = g.createLinearGradient(0, 0, 0, hTex);
       oceanGrad.addColorStop(0.0, "#1e3a5f");
-      oceanGrad.addColorStop(0.15, "#0a3d73");
-      oceanGrad.addColorStop(0.5, "#0b5394");
-      oceanGrad.addColorStop(0.85, "#0a3d73");
+      oceanGrad.addColorStop(0.16, "#08386b");
+      oceanGrad.addColorStop(0.5, "#0a529c");
+      oceanGrad.addColorStop(0.84, "#08386b");
       oceanGrad.addColorStop(1.0, "#1e3a5f");
       g.fillStyle = oceanGrad;
-      g.fillRect(0, 0, 1024, 512);
+      g.fillRect(0, 0, wTex, hTex);
 
-      // Continents with natural coastal & inland tones
+      // Continents
       const landmasses = [
-        // North America
-        { x: 205, y: 155, rx: 98, ry: 48, rot: -0.18, main: "#2d6a4f", inner: "#52796f" },
-        { x: 245, y: 205, rx: 52, ry: 34, rot: 0.25,  main: "#7f6a45", inner: "#52796f" },
-        // South America
-        { x: 295, y: 315, rx: 48, ry: 86, rot: 0.14,  main: "#2b6e4e", inner: "#40916c" },
-        // Europe & Africa
-        { x: 525, y: 145, rx: 68, ry: 34, rot: -0.05, main: "#4f772d", inner: "#6a994e" },
-        { x: 535, y: 265, rx: 68, ry: 82, rot: 0.08,  main: "#8c6d46", inner: "#2d6a4f" },
-        // Asia
-        { x: 695, y: 165, rx: 135, ry: 58, rot: 0.06, main: "#588157", inner: "#a39067" },
-        { x: 765, y: 235, rx: 65, ry: 38, rot: 0.2,  main: "#3a7d5c", inner: "#52796f" },
-        // Australia
-        { x: 825, y: 335, rx: 54, ry: 34, rot: -0.12, main: "#9c6644", inner: "#b07d62" }
+        { x: 205, y: 155, rx: 102, ry: 50, rot: -0.18, coast: "#1b5e4a", land: "#2d6a4f", high: "#6b705c" },
+        { x: 245, y: 208, rx: 54,  ry: 35, rot: 0.25,  coast: "#3b6e4c", land: "#7f6a45", high: "#8d6e63" },
+        { x: 295, y: 318, rx: 50,  ry: 88, rot: 0.14,  coast: "#1b5e4a", land: "#2b6e4e", high: "#40916c" },
+        { x: 525, y: 145, rx: 72,  ry: 36, rot: -0.05, coast: "#2b580c", land: "#4f772d", high: "#7a8b4f" },
+        { x: 535, y: 268, rx: 72,  ry: 84, rot: 0.08,  coast: "#3b5249", land: "#8c6d46", high: "#2d6a4f" },
+        { x: 695, y: 165, rx: 138, ry: 60, rot: 0.06,  coast: "#2d5a4c", land: "#588157", high: "#a39067" },
+        { x: 765, y: 238, rx: 68,  ry: 40, rot: 0.2,   coast: "#1b5e4a", land: "#3a7d5c", high: "#6b705c" },
+        { x: 825, y: 338, rx: 56,  ry: 35, rot: -0.12, coast: "#5c4033", land: "#9c6644", high: "#b07d62" }
       ];
 
       landmasses.forEach((lm) => {
@@ -247,58 +267,95 @@
         g.translate(lm.x, lm.y);
         g.rotate(lm.rot);
 
-        g.fillStyle = lm.main;
+        g.fillStyle = lm.coast;
+        g.beginPath();
+        g.ellipse(0, 0, lm.rx * 1.06, lm.ry * 1.06, 0, 0, Math.PI * 2);
+        g.fill();
+
+        g.fillStyle = lm.land;
         g.beginPath();
         g.ellipse(0, 0, lm.rx, lm.ry, 0, 0, Math.PI * 2);
         g.fill();
 
-        g.fillStyle = lm.inner;
+        g.fillStyle = lm.high;
         g.beginPath();
-        g.ellipse(-lm.rx * 0.14, -lm.ry * 0.12, lm.rx * 0.62, lm.ry * 0.56, 0, 0, Math.PI * 2);
+        g.ellipse(-lm.rx * 0.15, -lm.ry * 0.12, lm.rx * 0.58, lm.ry * 0.52, 0, 0, Math.PI * 2);
         g.fill();
-
         g.restore();
       });
 
       // Polar ice caps
-      g.fillStyle = "rgba(241, 245, 249, 0.9)";
-      g.fillRect(0, 0, 1024, 18);
-      g.fillRect(0, 494, 1024, 18);
+      g.fillStyle = "rgba(241, 245, 249, 0.92)";
+      g.fillRect(0, 0, wTex, 18);
+      g.fillRect(0, hTex - 18, wTex, 18);
 
-      // Cloud deck canvas
+      // Night city lights emissive map (clustered along landmass regions)
+      const nCanvas = document.createElement("canvas");
+      nCanvas.width = wTex;
+      nCanvas.height = hTex;
+      const ng = nCanvas.getContext("2d");
+      ng.fillStyle = "#000000";
+      ng.fillRect(0, 0, wTex, hTex);
+
+      landmasses.forEach((lm, idx) => {
+        const hubs = 14;
+        for (let h = 0; h < hubs; h++) {
+          const angle = ((h * 2.39996 + idx) % (Math.PI * 2));
+          const dist = ((h * 17) % 10) / 10;
+          const hx = lm.x + Math.cos(angle) * lm.rx * 0.85 * dist;
+          const hy = lm.y + Math.sin(angle) * lm.ry * 0.85 * dist;
+
+          // Bright city core
+          ng.fillStyle = "rgba(253, 224, 71, 0.95)";
+          ng.fillRect(hx, hy, 3, 2);
+
+          // Surrounding urban spread lights
+          for (let s = 0; s < 10; s++) {
+            const sx = hx + (((s * 19 + h * 7) % 21) - 10);
+            const sy = hy + (((s * 13 + idx * 11) % 17) - 8);
+            ng.fillStyle = s % 3 === 0 ? "rgba(251, 191, 36, 0.72)" : "rgba(254, 240, 138, 0.48)";
+            ng.fillRect(sx, sy, 2, 2);
+          }
+        }
+      });
+
+      // Cloud deck texture
       const cc = document.createElement("canvas");
-      cc.width = 1024;
-      cc.height = 512;
+      cc.width = wTex;
+      cc.height = hTex;
       const cg = cc.getContext("2d");
-      cg.clearRect(0, 0, 1024, 512);
+      cg.clearRect(0, 0, wTex, hTex);
 
-      for (let i = 0; i < 110; i++) {
-        const cx = (i * 193) % 1024;
-        const cy = 36 + ((i * 83) % 440);
-        const rw = 32 + ((i * 29) % 72);
+      for (let i = 0; i < 120; i++) {
+        const cx = (i * 193) % wTex;
+        const cy = 34 + ((i * 83) % (hTex - 68));
+        const rw = 34 + ((i * 29) % 76);
         const rh = 7 + ((i * 13) % 15);
-        cg.fillStyle = "rgba(255, 255, 255, 0.26)";
+        cg.fillStyle = "rgba(255, 255, 255, 0.25)";
         cg.beginPath();
-        g.ellipse(cx, cy, rw, rh, 0, 0, Math.PI * 2);
+        cg.ellipse(cx, cy, rw, rh, 0, 0, Math.PI * 2);
         cg.fill();
       }
 
       return {
         earthMap: new THREE.CanvasTexture(c),
+        nightMap: new THREE.CanvasTexture(nCanvas),
         cloudMap: new THREE.CanvasTexture(cc)
       };
     }
 
-    const textures = createRealisticEarthTextures();
+    const textures = createEarthWithCities();
 
-    // Earth axial tilt (~23.44 degrees = 0.409 rad)
     const earthTiltGroup = new THREE.Group();
     earthTiltGroup.position.set(1.75, 0.05, 0);
-    earthTiltGroup.rotation.z = 0.409;
+    earthTiltGroup.rotation.z = 0.409; // ~23.44 deg axial tilt
 
     const earthGeo = new THREE.SphereGeometry(3.15, 64, 64);
     const earthMat = new THREE.MeshStandardMaterial({
       map: textures.earthMap,
+      emissiveMap: textures.nightMap,
+      emissive: new THREE.Color(0xffd166),
+      emissiveIntensity: 1.15,
       roughness: 0.65,
       metalness: 0.08
     });
@@ -315,12 +372,12 @@
     const cloudMesh = new THREE.Mesh(cloudGeo, cloudMat);
     earthTiltGroup.add(cloudMesh);
 
-    // Subtle atmosphere scattering glow
-    const atmosGeo = new THREE.SphereGeometry(3.36, 40, 40);
+    // Subtle atmosphere halo
+    const atmosGeo = new THREE.SphereGeometry(3.38, 40, 40);
     const atmosMat = new THREE.MeshBasicMaterial({
       color: 0x60a5fa,
       transparent: true,
-      opacity: 0.14,
+      opacity: 0.15,
       side: THREE.BackSide
     });
     const atmosMesh = new THREE.Mesh(atmosGeo, atmosMat);
@@ -362,12 +419,13 @@
       const dt = Math.min(0.05, elapsed - prevElapsed);
       prevElapsed = elapsed;
 
-      // West-to-east prograde spin (+Y in Three.js) with realistic slow cadence
+      // West-to-east realistic slow rotation
       earthMesh.rotation.y += 0.095 * dt;
       cloudMesh.rotation.y += 0.13 * dt;
+      stars.rotation.y += 0.008 * dt;
 
       const targetCamX = pointerX * 1.05;
-      const targetCamY = 0.3 - pointerY * 0.45;
+      const targetCamY = 0.35 - pointerY * 0.45;
       camera.position.x += (targetCamX - camera.position.x) * 0.04;
       camera.position.y += (targetCamY - camera.position.y) * 0.04;
       camera.lookAt(0.7, 0, 0);
@@ -380,6 +438,7 @@
   </script>
 </body>
 </html>
+
 
 
 

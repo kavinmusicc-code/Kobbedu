@@ -918,3 +918,86 @@ section#recent-campaigns .campaign-arrow:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* Green & Black Typographic Hierarchy for Our Recent Campaigns */
+section#recent-campaigns.recent-campaigns {
+  background: #ffffff;
+  color: #0f172a;
+  border-top: 1px solid #e2e8f0;
+  padding: 72px 56px;
+}
+
+section#recent-campaigns .campaigns-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  text-align: center;
+  text-transform: uppercase;
+  margin-bottom: 44px;
+}
+
+section#recent-campaigns .campaigns-heading .camp-sub {
+  font-size: clamp(0.9rem, 1.3vw, 1.2rem);
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  color: #111827;
+}
+
+section#recent-campaigns .campaigns-heading .camp-big {
+  font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: #16a34a;
+}
+
+section#recent-campaigns .campaign-badge {
+  background: #111827;
+  color: #4ade80;
+  border: 1px solid #16a34a;
+}
+
+section#recent-campaigns .campaign-media-card {
+  background: linear-gradient(135deg, #0f172a 0%, #14532d 100%);
+  border: 1px solid #166534;
+}
+
+section#recent-campaigns .campaign-play-btn {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+section#recent-campaigns .campaign-phone-frame {
+  background: #090d16;
+  border: 1px solid #1f2937;
+}
+
+section#recent-campaigns .phone-screen {
+  background: linear-gradient(180deg, #0f172a 0%, #14532d 100%);
+  color: #f8fafc;
+}
+
+section#recent-campaigns .phone-kicker {
+  color: #4ade80;
+}
+
+section#recent-campaigns .phone-headline {
+  color: #ffffff;
+}
+
+section#recent-campaigns .phone-screen p {
+  color: #dcfce7;
+}
+
+section#recent-campaigns .campaign-yellow-strip {
+  background: #111827;
+  color: #4ade80;
+  border-left: 4px solid #22c55e;
+}
+
+section#recent-campaigns .campaign-arrow:hover {
+  border-color: #16a34a;
+  color: #16a34a;
+}

@@ -200,7 +200,7 @@
     </div>
   </footer>
 
-  <script>
+    <script>
   (function () {
     const yearEl = document.getElementById("copyright-year");
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
@@ -212,209 +212,50 @@
 
     let t = 0;
     function draw() {
-      t += 0.016;
+      t += 0.015;
       const w = canvas.width;
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
 
-      const sky = ctx.createLinearGradient(0, 0, 0, h);
-      sky.addColorStop(0, "#155396");
-      sky.addColorStop(0.52, "#4aa3e8");
-      sky.addColorStop(0.66, "#8fd3fc");
-      sky.addColorStop(1, "#0b315e");
-      ctx.fillStyle = sky;
+      const bg = ctx.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, "#0b2447");
+      bg.addColorStop(0.55, "#19376d");
+      bg.addColorStop(1, "#0a192f");
+      ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
 
-      const aura = ctx.createRadialGradient(w * 0.56, h * 0.54, 24, w * 0.56, h * 0.54, 430);
-      aura.addColorStop(0, "rgba(224, 247, 255, 0.8)");
-      aura.addColorStop(0.45, "rgba(125, 211, 252, 0.26)");
-      aura.addColorStop(1, "rgba(125, 211, 252, 0)");
-      ctx.fillStyle = aura;
+      const glow = ctx.createRadialGradient(w * 0.62, h * 0.45, 20, w * 0.62, h * 0.45, 420);
+      glow.addColorStop(0, "rgba(56, 189, 248, 0.24)");
+      glow.addColorStop(1, "rgba(56, 189, 248, 0)");
+      ctx.fillStyle = glow;
       ctx.fillRect(0, 0, w, h);
 
-      const horizonY = h * 0.65;
-
-      [w * 0.30, w * 0.80].forEach((cx, idx) => {
-        const pulse = 0.75 + Math.sin(t * 2 + idx) * 0.2;
-        ctx.strokeStyle = `rgba(224, 242, 254, ${0.6 * pulse})`;
-        ctx.lineWidth = 2.2;
-        ctx.strokeRect(cx - 14, horizonY - 250, 28, 250);
-        for (let y = horizonY - 224; y < horizonY; y += 30) {
-          ctx.beginPath();
-          ctx.moveTo(cx - 14, y);
-          ctx.lineTo(cx + 14, y);
-          ctx.stroke();
-        }
-      });
-
-      function drawWireMountain(startX, peakX, endX, peakH, dir) {
-        const bob = Math.sin(t * 1.3 + dir) * 6;
-        ctx.strokeStyle = "rgba(186, 230, 253, 0.78)";
-        ctx.fillStyle = "rgba(14, 116, 144, 0.24)";
-        ctx.lineWidth = 1.6;
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+      ctx.lineWidth = 1;
+      const step = 48;
+      const offsetX = (t * 14) % step;
+      for (let x = -step + offsetX; x < w + step; x += step) {
         ctx.beginPath();
-        ctx.moveTo(startX, horizonY);
-        ctx.lineTo(peakX, horizonY - peakH + bob);
-        ctx.lineTo(endX, horizonY);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        for (let i = 1; i <= 4; i++) {
-          const frac = i / 5;
-          const fx = startX + (endX - startX) * frac;
-          ctx.beginPath();
-          ctx.moveTo(peakX, horizonY - peakH + bob);
-          ctx.lineTo(fx, horizonY);
-          ctx.stroke();
-        }
-      }
-
-      drawWireMountain(w * 0.16, w * 0.25, w * 0.36, 155, 1);
-      drawWireMountain(w * 0.70, w * 0.81, w * 0.94, 175, -1);
-
-      ctx.strokeStyle = "rgba(186, 230, 253, 0.48)";
-      ctx.lineWidth = 1.3;
-      for (let i = -16; i <= 16; i++) {
-        ctx.beginPath();
-        ctx.moveTo(w * 0.56 + i * 36, horizonY);
-        ctx.lineTo(w * 0.56 + i * 135, h);
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, h);
         ctx.stroke();
       }
-      const shift = (t * 26) % 46;
-      for (let r = 0; r <= 8; r++) {
-        const y = horizonY + Math.pow((r + shift / 46) / 8, 1.55) * (h - horizonY);
-        if (y <= h) {
-          ctx.beginPath();
-          ctx.moveTo(0, y);
-          ctx.lineTo(w, y);
-          ctx.stroke();
-        }
+      for (let y = 0; y < h + step; y += step) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
       }
-
-      const cx = w * 0.56;
-      const cy = horizonY - 82 + Math.sin(t * 2.2) * 9;
-
-      ctx.fillStyle = "rgba(7, 22, 46, 0.48)";
-      ctx.beginPath();
-      ctx.ellipse(cx, horizonY + 18, 92, 20, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(Math.sin(t * 0.8) * 0.24);
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.72)";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, 145, 42, 0, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-
-      const bodyGrad = ctx.createLinearGradient(cx - 70, cy - 100, cx + 70, cy + 95);
-      bodyGrad.addColorStop(0, "#b45309");
-      bodyGrad.addColorStop(0.5, "#78350f");
-      bodyGrad.addColorStop(1, "#451a03");
-
-      ctx.fillStyle = bodyGrad;
-      ctx.beginPath();
-      ctx.moveTo(cx + 28, cy + 30);
-      ctx.quadraticCurveTo(cx + 108, cy + 16, cx + 134, cy + 66);
-      ctx.quadraticCurveTo(cx + 80, cy + 68, cx + 22, cy + 54);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.ellipse(cx + 6, cy + 15, 42, 56, -0.25, 0, Math.PI * 2);
-      ctx.fill();
-
-      const stride = Math.sin(t * 3.2) * 12;
-      ctx.strokeStyle = bodyGrad;
-      ctx.lineWidth = 18;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(cx - 10, cy + 52);
-      ctx.lineTo(cx - 22 + stride, cy + 94);
-      ctx.moveTo(cx + 22, cy + 50);
-      ctx.lineTo(cx + 30 - stride, cy + 94);
-      ctx.stroke();
-
-      ctx.fillStyle = bodyGrad;
-      ctx.beginPath();
-      ctx.ellipse(cx - 18, cy - 52, 36, 24, -0.18, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = "#fef08a";
-      ctx.beginPath();
-      ctx.arc(cx - 28, cy - 57, 4.2, 0, Math.PI * 2);
-      ctx.fill();
 
       requestAnimationFrame(draw);
     }
     draw();
   })();
   </script>
-  <script>
-  (function () {
-    const sc = document.getElementById("sketch-banner-canvas");
-    if (!sc) return;
-    const sctx = sc.getContext("2d");
-    if (!sctx) return;
-
-    function drawOpenSketchBanner() {
-      const w = sc.width;
-      const h = sc.height;
-      sctx.clearRect(0, 0, w, h);
-
-      // Hand-shaded pencil/ink sketch lines across the banner background
-      sctx.save();
-      sctx.strokeStyle = "rgba(100, 116, 139, 0.24)";
-      sctx.lineWidth = 1;
-      for (let x = w * 0.42; x < w * 0.96; x += 12) {
-        sctx.beginPath();
-        sctx.moveTo(x, h * 0.12);
-        sctx.lineTo(x - 65, h * 0.88);
-        sctx.stroke();
-      }
-
-      // Sketch visor / optical frame & concept nodes on right half
-      sctx.strokeStyle = "rgba(30, 41, 59, 0.34)";
-      sctx.lineWidth = 1.6;
-      sctx.beginPath();
-      sctx.roundRect(w * 0.56, h * 0.26, 185, 86, 22);
-      sctx.stroke();
-
-      sctx.beginPath();
-      sctx.roundRect(w * 0.58, h * 0.32, 74, 54, 10);
-      sctx.roundRect(w * 0.68, h * 0.32, 74, 54, 10);
-      sctx.stroke();
-
-      // Connector lines & small sketch nodes
-      sctx.strokeStyle = "rgba(71, 85, 105, 0.32)";
-      sctx.lineWidth = 1.3;
-      sctx.beginPath();
-      sctx.moveTo(w * 0.65, h * 0.52);
-      sctx.lineTo(w * 0.52, h * 0.76);
-      sctx.moveTo(w * 0.74, h * 0.52);
-      sctx.lineTo(w * 0.84, h * 0.74);
-      sctx.stroke();
-
-      const nodes = [
-        [w * 0.52, h * 0.76],
-        [w * 0.84, h * 0.74],
-        [w * 0.78, h * 0.18]
-      ];
-      nodes.forEach(([nx, ny]) => {
-        sctx.beginPath();
-        sctx.arc(nx, ny, 14, 0, Math.PI * 2);
-        sctx.stroke();
-      });
-      sctx.restore();
-    }
-    drawOpenSketchBanner();
-  })();
-  </script>
+  
 </body>
 </html>
+
 
 
 

@@ -1,7 +1,6 @@
 ﻿(function () {
-  const fallbackTopics = [
+  const defaultTopics = [
     {
-      id: "solar-system",
       title: "Solar System",
       subtitle: "Space & Planets",
       description: "Basic concepts about the Sun and the planets orbiting it.",
@@ -16,7 +15,6 @@
       }
     },
     {
-      id: "human-body",
       title: "Human Body",
       subtitle: "Systems & Organs",
       description: "How major body systems work together to keep us active and healthy.",
@@ -31,7 +29,6 @@
       }
     },
     {
-      id: "basic-geometry",
       title: "Basic Geometry",
       subtitle: "Shapes, Angles & Area",
       description: "Everyday shapes and how their angles and sides relate.",
@@ -46,7 +43,6 @@
       }
     },
     {
-      id: "water-cycle",
       title: "Water Cycle",
       subtitle: "Evaporation, Clouds & Rain",
       description: "How water continuously moves between oceans, air, and land.",
@@ -62,7 +58,7 @@
     }
   ];
 
-  const fallbackUpdates = [
+  const defaultUpdates = [
     {
       version: "v0.2.0 - Clean Hub & Quick Checks",
       date: "November 2026",
@@ -75,143 +71,160 @@
     }
   ];
 
-  const brandNameEl = document.getElementById("brand-name");
-  const brandTaglineEl = document.getElementById("brand-tagline");
-  const pageTitleEl = document.getElementById("page-title");
-
-  if (typeof BRAND_CONFIG !== "undefined" && BRAND_CONFIG) {
-    if (brandNameEl && BRAND_CONFIG.name) brandNameEl.textContent = BRAND_CONFIG.name;
-    if (brandTaglineEl && BRAND_CONFIG.tagline) brandTaglineEl.textContent = BRAND_CONFIG.tagline;
-    if (pageTitleEl && BRAND_CONFIG.name) pageTitleEl.textContent = BRAND_CONFIG.name + " — Learning Hub";
+  function safeRun(fn) {
+    try {
+      fn();
+    } catch (e) {
+      console.error("KOBBEDU render warning:", e);
+    }
   }
 
-  const topics =
+  safeRun(function () {
+    if (typeof BRAND_CONFIG !== "undefined" && BRAND_CONFIG) {
+      const nameEl = document.getElementById("brand-name");
+      const tagEl = document.getElementById("brand-tagline");
+      const titleEl = document.getElementById("page-title");
+      if (nameEl && BRAND_CONFIG.name) nameEl.textContent = BRAND_CONFIG.name;
+      if (tagEl && BRAND_CONFIG.tagline) tagEl.textContent = BRAND_CONFIG.tagline;
+      if (titleEl && BRAND_CONFIG.name) titleEl.textContent = BRAND_CONFIG.name + " — Learn Visually";
+    }
+  });
+
+  const rawTopics =
     typeof TOPICS !== "undefined" && Array.isArray(TOPICS) && TOPICS.length > 0
       ? TOPICS
-      : fallbackTopics;
+      : defaultTopics;
+
+  const topics = rawTopics.map(function (t, i) {
+    const fb = defaultTopics[i % defaultTopics.length];
+    return {
+      title: (t && t.title) || fb.title,
+      subtitle: (t && t.subtitle) || fb.subtitle,
+      description: (t && (t.description || t.summary)) || fb.description,
+      points:
+        t && Array.isArray(t.points) && t.points.length > 0 ? t.points : fb.points,
+      quiz:
+        t && t.quiz && t.quiz.question && Array.isArray(t.quiz.options)
+          ? t.quiz
+          : fb.quiz
+    };
+  });
 
   const updates =
     typeof APP_UPDATES !== "undefined" && Array.isArray(APP_UPDATES) && APP_UPDATES.length > 0
       ? APP_UPDATES
-      : fallbackUpdates;
+      : defaultUpdates;
 
   const tabsEl = document.getElementById("tabs");
+  const tagEl = document.getElementById("visual-tag");
   const titleEl = document.getElementById("topic-title");
-  const subtitleEl = document.getElementById("topic-subtitle");
+  const subEl = document.getElementById("topic-subtitle");
   const descEl = document.getElementById("topic-description");
   const pointsEl = document.getElementById("topic-points");
-  const visualTagEl = document.getElementById("visual-tag");
   const quizQEl = document.getElementById("quiz-question");
-  const quizOptionsEl = document.getElementById("quiz-options");
-  const quizFeedbackEl = document.getElementById("quiz-feedback");
-  const updatesListEl = document.getElementById("updates-list");
+  const quizOptEl = document.getElementById("quiz-options");
+  const quizFbEl = document.getElementById("quiz-feedback");
+  const updatesEl = document.getElementById("updates-list");
 
-  let activeIndex = 0;
+  let activeIdx = 0;
 
-  function renderQuiz(topic, index) {
-    if (!quizQEl || !quizOptionsEl || !quizFeedbackEl) return;
-    const qData =
-      topic.quiz ||
-      (fallbackTopics[index % fallbackTopics.length] &&
-        fallbackTopics[index % fallbackTopics.length].quiz);
+  function renderQuiz(q) {
+    if (!quizQEl || !quizOptEl || !quizFbEl || !q) return;
+    quizFbEl.textContent = "";
+    quizOptEl.innerHTML = "";
+    quizQEl.textContent = q.question;
 
-    quizFeedbackEl.textContent = "";
-    quizOptionsEl.innerHTML = "";
-
-    if (!qData) {
-      quizQEl.textContent = "Ready to review the key points above.";
-      return;
-    }
-
-    quizQEl.textContent = qData.question;
-    qData.options.forEach(function (opt) {
+    q.options.forEach(function (opt) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "quiz-opt-btn";
       btn.textContent = opt;
       btn.addEventListener("click", function () {
-        const allBtns = quizOptionsEl.querySelectorAll(".quiz-opt-btn");
-        allBtns.forEach(function (b) {
+        quizOptEl.querySelectorAll(".quiz-opt-btn").forEach(function (b) {
           b.classList.remove("correct", "wrong");
         });
-        if (opt === qData.answer) {
+        if (opt === q.answer) {
           btn.classList.add("correct");
-          quizFeedbackEl.textContent = "Correct! Nice work.";
+          quizFbEl.textContent = "Correct! Nice work.";
         } else {
           btn.classList.add("wrong");
-          quizFeedbackEl.textContent = "Not quite — try another option.";
+          quizFbEl.textContent = "Not quite — try another option.";
         }
       });
-      quizOptionsEl.appendChild(btn);
+      quizOptEl.appendChild(btn);
     });
   }
 
-  function renderTopic(index) {
-    activeIndex = index;
-    const topic = topics[index];
-    if (!topic) return;
+  function renderTopic(idx) {
+    safeRun(function () {
+      activeIdx = idx;
+      const topic = topics[idx];
+      if (!topic) return;
 
-    if (tabsEl) {
-      const buttons = tabsEl.querySelectorAll("button");
-      buttons.forEach(function (btn, i) {
-        btn.classList.toggle("active", i === index);
-      });
-    }
+      if (tabsEl) {
+        tabsEl.querySelectorAll("button").forEach(function (b, i) {
+          b.classList.toggle("active", i === idx);
+        });
+      }
 
-    if (visualTagEl) visualTagEl.textContent = (topic.title || "TOPIC").toUpperCase();
-    if (titleEl) titleEl.textContent = topic.title || "";
-    if (subtitleEl) subtitleEl.textContent = topic.subtitle || "";
-    if (descEl) descEl.textContent = topic.description || topic.summary || "";
+      if (tagEl) tagEl.textContent = topic.title.toUpperCase();
+      if (titleEl) titleEl.textContent = topic.title;
+      if (subEl) subEl.textContent = topic.subtitle;
+      if (descEl) descEl.textContent = topic.description;
 
-    if (pointsEl) {
-      pointsEl.innerHTML = "";
-      const pts = Array.isArray(topic.points) ? topic.points : [];
-      pts.forEach(function (pt) {
-        const li = document.createElement("li");
-        li.textContent = pt;
-        pointsEl.appendChild(li);
-      });
-    }
+      if (pointsEl) {
+        pointsEl.innerHTML = "";
+        topic.points.forEach(function (pt) {
+          const li = document.createElement("li");
+          li.textContent = pt;
+          pointsEl.appendChild(li);
+        });
+      }
 
-    renderQuiz(topic, index);
+      renderQuiz(topic.quiz);
+    });
   }
 
   function renderTabs() {
-    if (!tabsEl) return;
-    tabsEl.innerHTML = "";
-    topics.forEach(function (topic, idx) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "tab-btn" + (idx === activeIndex ? " active" : "");
-      btn.textContent = topic.title || "Topic " + (idx + 1);
-      btn.addEventListener("click", function () {
-        renderTopic(idx);
+    safeRun(function () {
+      if (!tabsEl) return;
+      tabsEl.innerHTML = "";
+      topics.forEach(function (topic, idx) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab-btn" + (idx === activeIdx ? " active" : "");
+        btn.textContent = topic.title;
+        btn.addEventListener("click", function () {
+          renderTopic(idx);
+        });
+        tabsEl.appendChild(btn);
       });
-      tabsEl.appendChild(btn);
     });
   }
 
   function renderUpdates() {
-    if (!updatesListEl) return;
-    updatesListEl.innerHTML = "";
-    updates.forEach(function (item) {
-      const row = document.createElement("div");
-      row.className = "update-row";
+    safeRun(function () {
+      if (!updatesEl) return;
+      updatesEl.innerHTML = "";
+      updates.forEach(function (item) {
+        const row = document.createElement("div");
+        row.className = "update-row";
 
-      const title = document.createElement("strong");
-      title.textContent = item.version || "Update";
+        const strong = document.createElement("strong");
+        strong.textContent = (item && item.version) || "Update";
 
-      const date = document.createElement("div");
-      date.className = "update-date";
-      date.textContent = item.date || "";
+        const date = document.createElement("div");
+        date.className = "update-date";
+        date.textContent = (item && item.date) || "";
 
-      const note = document.createElement("p");
-      note.textContent = item.note || "";
+        const note = document.createElement("p");
+        note.textContent = (item && item.note) || "";
 
-      row.appendChild(title);
-      if (item.date) row.appendChild(date);
-      row.appendChild(note);
-      updatesListEl.appendChild(row);
+        row.appendChild(strong);
+        if (date.textContent) row.appendChild(date);
+        row.appendChild(note);
+        updatesEl.appendChild(row);
+      });
     });
   }
 

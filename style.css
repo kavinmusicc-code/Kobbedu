@@ -289,7 +289,186 @@ body {
   color: #64748b;
 }
 
-/* Open Sketch Banner Band ("Let's Build What's Next Together") above Footer */
+/* Our Recent Campaigns Section */
+.recent-campaigns {
+  background: #ffffff;
+  color: #0f172a;
+  border-top: 1px solid #e2e8f0;
+  padding: 76px 0;
+}
+
+.campaigns-wrap {
+  position: relative;
+}
+
+.campaigns-heading {
+  text-align: center;
+  font-size: clamp(1.7rem, 2.5vw, 2.25rem);
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #111827;
+  margin-bottom: 42px;
+}
+
+.campaigns-heading span {
+  color: #2563eb;
+}
+
+.campaign-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.campaign-slide {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.campaign-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.campaign-left h3 {
+  font-size: clamp(1.25rem, 1.8vw, 1.65rem);
+  font-weight: 900;
+  line-height: 1.2;
+  color: #111827;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.campaign-left p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #475569;
+  max-width: 440px;
+  margin-bottom: 18px;
+}
+
+.campaign-media-card {
+  width: 100%;
+  max-width: 340px;
+  height: 175px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.campaign-media-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #334155;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.campaign-play-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.85);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+.campaign-showcase-panel {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+  padding: 22px;
+  min-height: 290px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.showcase-top-bar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.showcase-top-bar span {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #2563eb;
+  text-transform: uppercase;
+}
+
+.showcase-screen {
+  margin: auto 0;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 28px 22px;
+  text-align: center;
+}
+
+.showcase-card-box {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #0f172a;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.showcase-screen p {
+  font-size: 0.84rem;
+  color: #64748b;
+}
+
+.campaign-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.campaign-arrow:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+@media (max-width: 820px) {
+  .campaign-slide {
+    grid-template-columns: 1fr;
+  }
+}
+
+ ("Let's Build What's Next Together") above Footer */
 .next-band {
   position: relative;
   overflow: hidden;
@@ -478,3 +657,4 @@ body {
   color: #10141b;
   border-color: #ffffff;
 }
+

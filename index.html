@@ -26,12 +26,12 @@
       </div>
       <div class="hero-metrics">
         <div class="metric">
-          <strong>4+</strong>
-          <span>Topics</span>
+          <strong id="topics-count-stat">4 Topics</strong>
+          <span>Core Modules</span>
         </div>
         <div class="metric">
-          <strong>Fast</strong>
-          <span>Zero Heavy Assets</span>
+          <strong id="score-stat">0 / 4</strong>
+          <span>Quick Checks Passed</span>
         </div>
       </div>
     </div>
@@ -46,9 +46,9 @@
         </div>
 
         <article class="card topic-card">
-          <div id="visual-stage" class="visual-stage" aria-hidden="true">
-            <div class="pulse-ring"></div>
+          <div id="visual-stage" class="visual-stage">
             <span id="visual-tag" class="visual-tag">SOLAR SYSTEM</span>
+            <span id="visual-hint" class="visual-hint">8 planets orbit the Sun</span>
           </div>
 
           <div class="topic-content">
@@ -59,7 +59,10 @@
           </div>
 
           <div id="quiz-box" class="quiz-box">
-            <span class="eyebrow">QUICK CHECK</span>
+            <div class="quiz-header-row">
+              <span class="eyebrow" style="margin-bottom:0;">QUICK CHECK</span>
+              <span id="quiz-score-badge" class="score-pill">Checked: 0 / 4</span>
+            </div>
             <p id="quiz-question" class="quiz-q"></p>
             <div id="quiz-options" class="quiz-options"></div>
             <p id="quiz-feedback" class="quiz-feedback"></p>

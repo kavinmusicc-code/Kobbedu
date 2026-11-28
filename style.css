@@ -114,6 +114,7 @@ body {
 .hero-metrics {
   display: flex;
   gap: 12px;
+  flex-wrap: wrap;
 }
 
 .metric {
@@ -197,40 +198,34 @@ body {
 
 .visual-stage {
   position: relative;
-  height: 120px;
+  min-height: 124px;
   border-radius: 10px;
   border: 1px solid #1e293b;
   background: linear-gradient(120deg, #0d162b 0%, #132347 50%, #0d162b 100%);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  gap: 6px;
+  padding: 14px;
+  text-align: center;
   margin-bottom: 16px;
 }
 
-.pulse-ring {
-  width: 68px;
-  height: 68px;
-  border-radius: 50%;
-  border: 2px solid rgba(96, 165, 250, 0.45);
-  animation: gentlePulse 3.2s ease-in-out infinite;
-}
-
-@keyframes gentlePulse {
-  0%, 100% { transform: scale(0.92); opacity: 0.55; }
-  50% { transform: scale(1.12); opacity: 1; }
-}
-
 .visual-tag {
-  position: absolute;
   font-size: 0.84rem;
   font-weight: 700;
   letter-spacing: 1px;
   color: #e2e8f0;
-  background: rgba(15, 23, 42, 0.85);
+  background: rgba(15, 23, 42, 0.88);
   padding: 5px 12px;
   border-radius: 999px;
   border: 1px solid #334155;
+}
+
+.visual-hint {
+  font-size: 0.8rem;
+  color: #93c5fd;
 }
 
 .topic-content h2 {
@@ -266,6 +261,24 @@ body {
   margin-top: 18px;
   padding-top: 14px;
   border-top: 1px solid #1f2937;
+}
+
+.quiz-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.score-pill {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #93c5fd;
+  background: rgba(37, 99, 235, 0.18);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  padding: 2px 9px;
+  border-radius: 999px;
 }
 
 .quiz-q {

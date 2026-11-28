@@ -3,6 +3,7 @@
     {
       title: "Solar System",
       subtitle: "Space & Planets",
+      hint: "8 planets orbit the Sun",
       description: "Basic concepts about the Sun and the planets orbiting it.",
       points: [
         "The Sun sits at the center of our solar system.",
@@ -17,6 +18,7 @@
     {
       title: "Human Body",
       subtitle: "Systems & Organs",
+      hint: "Heart, lungs & daily energy",
       description: "How major body systems work together to keep us active and healthy.",
       points: [
         "The heart pumps blood throughout the body.",
@@ -31,6 +33,7 @@
     {
       title: "Basic Geometry",
       subtitle: "Shapes, Angles & Area",
+      hint: "Triangles, squares & angles",
       description: "Everyday shapes and how their angles and sides relate.",
       points: [
         "A triangle has three sides and three angles.",
@@ -45,6 +48,7 @@
     {
       title: "Water Cycle",
       subtitle: "Evaporation, Clouds & Rain",
+      hint: "Evaporation -> condensation -> rain",
       description: "How water continuously moves between oceans, air, and land.",
       points: [
         "Heat from the Sun causes evaporation from water bodies.",
@@ -100,6 +104,7 @@
     return {
       title: (t && t.title) || fb.title,
       subtitle: (t && t.subtitle) || fb.subtitle,
+      hint: (t && t.hint) || fb.hint,
       description: (t && (t.description || t.summary)) || fb.description,
       points:
         t && Array.isArray(t.points) && t.points.length > 0 ? t.points : fb.points,
@@ -117,6 +122,7 @@
 
   const tabsEl = document.getElementById("tabs");
   const tagEl = document.getElementById("visual-tag");
+  const hintEl = document.getElementById("visual-hint");
   const titleEl = document.getElementById("topic-title");
   const subEl = document.getElementById("topic-subtitle");
   const descEl = document.getElementById("topic-description");
@@ -125,12 +131,24 @@
   const quizOptEl = document.getElementById("quiz-options");
   const quizFbEl = document.getElementById("quiz-feedback");
   const updatesEl = document.getElementById("updates-list");
+  const countStatEl = document.getElementById("topics-count-stat");
+  const scoreStatEl = document.getElementById("score-stat");
+  const scoreBadgeEl = document.getElementById("quiz-score-badge");
 
   let activeIdx = 0;
+  const solvedSet = new Set();
 
-  function renderQuiz(q) {
+  function updateScoreUI() {
+    const solvedCount = solvedSet.size;
+    const total = topics.length;
+    if (countStatEl) countStatEl.textContent = total + " Topics";
+    if (scoreStatEl) scoreStatEl.textContent = solvedCount + " / " + total;
+    if (scoreBadgeEl) scoreBadgeEl.textContent = "Checked: " + solvedCount + " / " + total;
+  }
+
+  function renderQuiz(q, topicIdx) {
     if (!quizQEl || !quizOptEl || !quizFbEl || !q) return;
-    quizFbEl.textContent = "";
+    quizFeedbackEl.textContent = solvedSet.has(topicIdx) ? "Completed earlier!" : "";
     quizOptEl.innerHTML = "";
     quizQEl.textContent = q.question;
 
@@ -139,16 +157,21 @@
       btn.type = "button";
       btn.className = "quiz-opt-btn";
       btn.textContent = opt;
+      if (solvedSet.has(topicIdx) && opt === q.answer) {
+        btn.classList.add("correct");
+      }
       btn.addEventListener("click", function () {
         quizOptEl.querySelectorAll(".quiz-opt-btn").forEach(function (b) {
           b.classList.remove("correct", "wrong");
         });
         if (opt === q.answer) {
           btn.classList.add("correct");
-          quizFbEl.textContent = "Correct! Nice work.";
+          solvedSet.add(topicIdx);
+          updateScoreUI();
+          quizFeedbackEl.textContent = "Correct! Nice work.";
         } else {
           btn.classList.add("wrong");
-          quizFbEl.textContent = "Not quite — try another option.";
+          quizFeedbackEl.textContent = "Not quite — try another option.";
         }
       });
       quizOptEl.appendChild(btn);
@@ -168,6 +191,7 @@
       }
 
       if (tagEl) tagEl.textContent = topic.title.toUpperCase();
+      if (hintEl) hintEl.textContent = topic.hint || "";
       if (titleEl) titleEl.textContent = topic.title;
       if (subEl) subEl.textContent = topic.subtitle;
       if (descEl) descEl.textContent = topic.description;
@@ -181,7 +205,7 @@
         });
       }
 
-      renderQuiz(topic.quiz);
+      renderQuiz(topic.quiz, idx);
     });
   }
 
@@ -228,6 +252,7 @@
     });
   }
 
+  updateScoreUI();
   renderTabs();
   renderTopic(0);
   renderUpdates();

@@ -105,17 +105,18 @@
     </div>
   </section>
 
-  <!-- 4. Light Showcase Band ("Let's Build What's Next Together") -->
+    <!-- 4. Banner Band ("Let's Build What's Next Together") -->
   <section id="next-section" class="next-band" aria-label="Build What's Next">
-    <div class="container next-band-grid">
+    <div class="container next-banner-box">
       <div class="next-band-copy">
         <h2>LET'S BUILD<br />WHAT'S NEXT TOGETHER.</h2>
         <p>Have a visual learning topic, interactive idea, or mobile app feature in mind? Explore the modules and build with KOBBEDU.</p>
         <a href="app/index.html" class="next-band-btn">OPEN MOBILE VIEW &rarr;</a>
       </div>
 
-      <div class="next-band-sketch" aria-hidden="true">
-        <p class="sketch-placeholder-note">Custom sketch artwork slot (<code>assets/kobbedu-sketch.png</code>)</p>
+      <div class="next-band-sketch" aria-label="Sketch Artwork Banner">
+        <img src="assets/kobbedu-sketch.png" alt="Kobbedu Sketch Banner" class="sketch-img" onerror="this.style.display='none'; document.getElementById('sketch-banner-canvas').style.display='block';" />
+        <canvas id="sketch-banner-canvas" width="640" height="280" style="display:none; width:100%; height:100%;"></canvas>
       </div>
     </div>
   </section>
@@ -302,4 +303,5 @@
   </script>
 </body>
 </html>
+
 

@@ -289,46 +289,56 @@ body {
   color: #64748b;
 }
 
-/* Light "Let's Build" Showcase Band above Footer */
+/* Banner Band ("Let's Build What's Next Together") above Footer */
 .next-band {
-  background: #ffffff;
+  background: #f8fafc;
   color: #0f172a;
   border-top: 1px solid #e2e8f0;
-  padding: 56px 0;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 54px 0;
 }
 
-.next-band-grid {
+.next-banner-box {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 36px 34px;
   display: grid;
-  grid-template-columns: 1.05fr 1.15fr;
-  gap: 36px;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 32px;
   align-items: center;
 }
 
 .next-band-copy h2 {
-  font-size: clamp(1.9rem, 2.8vw, 2.5rem);
-  line-height: 1.12;
+  font-size: clamp(1.9rem, 2.8vw, 2.55rem);
+  line-height: 1.1;
   font-weight: 900;
   letter-spacing: -0.02em;
   color: #111827;
+  text-transform: uppercase;
   margin-bottom: 14px;
 }
 
 .next-band-copy p {
   font-size: 0.98rem;
+  line-height: 1.6;
   color: #374151;
-  max-width: 450px;
+  max-width: 440px;
   margin-bottom: 20px;
 }
 
 .next-band-btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   background: #14181f;
   color: #ffffff;
   text-decoration: none;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.8px;
-  padding: 11px 18px;
+  text-transform: uppercase;
+  padding: 10px 17px;
   border-radius: 3px;
 }
 
@@ -337,8 +347,12 @@ body {
 }
 
 .next-band-sketch {
-  background: transparent;
-  min-height: 200px;
+  width: 100%;
+  min-height: 240px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -346,19 +360,11 @@ body {
 
 .sketch-img {
   width: 100%;
-  max-height: 250px;
-  object-fit: contain;
+  height: 100%;
+  min-height: 240px;
+  max-height: 300px;
+  object-fit: cover;
   display: block;
-  mix-blend-mode: multiply;
-}
-
-.sketch-placeholder-note {
-  font-size: 0.86rem;
-  color: #64748b;
-  border: 1px dashed #cbd5e1;
-  padding: 20px 24px;
-  border-radius: 6px;
-  text-align: center;
 }
 
 /* Dark 3-Column Footer */
@@ -606,6 +612,7 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
 
 
 

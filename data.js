@@ -25,5 +25,27 @@
       "A square has four equal sides and four right angles.",
       "A triangle has three sides and three angles."
     ]
+  },
+  {
+    title: "Water Cycle",
+    subtitle: "Earth Science",
+    description: "How water moves between oceans, air, and land.",
+    points: [
+      "Evaporation turns surface water into water vapor.",
+      "Condensation forms clouds and leads to rainfall."
+    ]
+  }
+];
+
+const APP_UPDATES = [
+  {
+    version: "v0.1.0 - Web Base",
+    date: "November 2026",
+    note: "Started the clean web hub with topic switching and centralized brand config."
+  },
+  {
+    version: "Next - Mobile App",
+    date: "Planned",
+    note: "App release notes and download info will be listed here once ready."
   }
 ];

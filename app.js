@@ -31,5 +31,19 @@ function renderDetail() {
   ul.innerHTML = topic.points.map((point) => `<li>${point}</li>`).join("");
 }
 
+function renderUpdates() {
+  const container = document.getElementById("updates-list");
+  container.innerHTML = APP_UPDATES.map(
+    (item) => `
+      <div class="update-item">
+        <strong>${item.version}</strong>
+        <div class="update-meta">${item.date}</div>
+        <p>${item.note}</p>
+      </div>
+    `
+  ).join("");
+}
+
 renderButtons();
 renderDetail();
+renderUpdates();

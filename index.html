@@ -104,43 +104,53 @@
       </div>
     </div>
   </section>
-  <!-- 3B. Our Recent Campaigns Structure -->
+    <!-- 3B. Our Recent Campaigns Visual Showcase -->
   <section id="recent-campaigns" class="recent-campaigns" aria-label="Our Recent Campaigns">
+    <button type="button" class="campaign-arrow campaign-prev" id="campaign-prev" aria-label="Previous Campaign">&lsaquo;</button>
+
     <div class="container campaigns-wrap">
       <h2 class="campaigns-heading">OUR RECENT <span>CAMPAIGNS</span></h2>
 
-      <div class="campaign-stage">
-        <button type="button" class="campaign-arrow campaign-prev" id="campaign-prev" aria-label="Previous Campaign">&lsaquo;</button>
+      <div class="campaign-slide" id="campaign-slide">
+        <div class="campaign-left">
+          <div class="campaign-badge" id="campaign-badge">01</div>
+          <h3 id="campaign-title">VISUAL CAMPAIGN SLOT</h3>
+          <p id="campaign-desc">Clean campaign structure ready for your upcoming topics, visual modules, and interactive previews.</p>
 
-        <div class="campaign-slide" id="campaign-slide">
-          <div class="campaign-left">
-            <div class="campaign-badge" id="campaign-badge">CAMPAIGN 01</div>
-            <h3 id="campaign-title">CAMPAIGN TITLE SLOT</h3>
-            <p id="campaign-desc">Campaign description structure ready for upcoming visual learning and interactive module showcases.</p>
-            <div class="campaign-media-card" id="campaign-media-card">
-              <div class="campaign-media-inner">
-                <span class="campaign-play-btn" aria-hidden="true">&#9654;</span>
-                <span id="campaign-media-label">CAMPAIGN PREVIEW SLOT</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="campaign-right">
-            <div class="campaign-showcase-panel" id="campaign-showcase-panel">
-              <div class="showcase-top-bar">
-                <span id="campaign-panel-tag">INTERACTIVE FLOW</span>
-              </div>
-              <div class="showcase-screen">
-                <div class="showcase-card-box" id="campaign-panel-title">MODULE STAGE 01</div>
-                <p id="campaign-panel-sub">Visual &amp; interactive screen layout ready</p>
-              </div>
-            </div>
+          <div class="campaign-media-card" id="campaign-media-card">
+            <span class="campaign-play-btn" aria-hidden="true">&#9654;</span>
+            <span class="campaign-media-tag" id="campaign-media-label">PREVIEW</span>
           </div>
         </div>
 
-        <button type="button" class="campaign-arrow campaign-next" id="campaign-next" aria-label="Next Campaign">&rsaquo;</button>
+        <div class="campaign-right">
+          <div class="campaign-accent-bar-top" aria-hidden="true"></div>
+          <div class="campaign-accent-bar-bottom" aria-hidden="true"></div>
+
+          <div class="campaign-top-float" aria-hidden="true">
+            <span id="campaign-float-top">LIVE FLOW</span>
+          </div>
+
+          <div class="campaign-phone-frame">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <span class="phone-kicker" id="campaign-panel-tag">MODULE VIEW</span>
+              <strong class="phone-headline" id="campaign-panel-title">STAGE 01</strong>
+              <p id="campaign-panel-sub">Interactive screen preview slot</p>
+            </div>
+            <div class="phone-home-bar" aria-hidden="true"></div>
+          </div>
+
+          <div class="campaign-bottom-cards" aria-hidden="true">
+            <div class="mini-float-card" id="campaign-mini-1">STEP A</div>
+            <div class="mini-float-card" id="campaign-mini-2">STEP B</div>
+            <div class="mini-float-card" id="campaign-mini-3">STEP C</div>
+          </div>
+        </div>
       </div>
     </div>
+
+    <button type="button" class="campaign-arrow campaign-next" id="campaign-next" aria-label="Next Campaign">&rsaquo;</button>
   </section>
  ("Let's Build What's Next Together") -->
   <section id="next-section" class="next-band" aria-label="Build What's Next">
@@ -405,6 +415,7 @@
   </script>
 </body>
 </html>
+
 
 
 

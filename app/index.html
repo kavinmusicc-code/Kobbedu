@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="app-title">KOBBEDU App</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div class="phone-frame">
+    <header class="app-header">
+      <h1 id="app-brand"></h1>
+      <p id="app-tagline"></p>
+    </header>
+
+    <main class="app-main">
+      <div class="tabs" id="app-tabs"></div>
+
+      <section class="card">
+        <h2 id="app-topic-title"></h2>
+        <p class="sub" id="app-topic-sub"></p>
+        <p id="app-topic-desc"></p>
+        <ul id="app-topic-points"></ul>
+      </section>
+
+      <section class="card">
+        <h2>App Updates</h2>
+        <div id="app-updates"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../config.js"></script>
+  <script src="../data.js"></script>
+  <script>
+    document.getElementById("app-title").textContent = `${APP_CONFIG.brandName} App`;
+    document.getElementById("app-brand").textContent = APP_CONFIG.brandName;
+    document.getElementById("app-tagline").textContent = APP_CONFIG.tagline;
+
+    let currentTab = 0;
+
+    function drawTabs() {
+      const box = document.getElementById("app-tabs");
+      box.innerHTML = "";
+      TOPICS.forEach((item, i) => {
+        const b = document.createElement("button");
+        b.className = `tab-btn ${i === currentTab ? "active" : ""}`;
+        b.textContent = item.title;
+        b.onclick = () => {
+          currentTab = i;
+          drawTabs();
+          drawTopic();
+        };
+        box.appendChild(b);
+      });
+    }
+
+    function drawTopic() {
+      const t = TOPICS[currentTab];
+      document.getElementById("app-topic-title").textContent = t.title;
+      document.getElementById("app-topic-sub").textContent = t.subtitle;
+      document.getElementById("app-topic-desc").textContent = t.description;
+      document.getElementById("app-topic-points").innerHTML = t.points
+        .map((p) => `<li>${p}</li>`)
+        .join("");
+    }
+
+    function drawUpdates() {
+      document.getElementById("app-updates").innerHTML = APP_UPDATES.map(
+        (u) => `
+          <div class="update-row">
+            <strong>${u.version}</strong>
+            <div class="update-date">${u.date}</div>
+            <p>${u.note}</p>
+          </div>
+        `
+      ).join("");
+    }
+
+    drawTabs();
+    drawTopic();
+    drawUpdates();
+  </script>
+</body>
+</html>

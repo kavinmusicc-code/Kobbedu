@@ -7,29 +7,43 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- 1. Top Navigation Bar -->
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand">
         <h1 id="brand-name">KOBBEDU</h1>
         <p id="brand-tagline">Visual &amp; Interactive Learning Hub</p>
       </div>
+      <nav class="topnav-links" aria-label="Primary Navigation">
+        <a href="#hero-section">Home</a>
+        <a href="#topics-section">Topics</a>
+        <a href="#updates-section">Updates</a>
+        <a href="#next-section">Build</a>
+      </nav>
       <a href="app/index.html" id="open-app-link" class="btn btn-primary">Mobile App View</a>
     </div>
   </header>
 
-      <section class="hero">
+  <!-- 2. Full-Width Hero Banner -->
+  <section id="hero-section" class="hero">
     <canvas id="hero-canvas" width="1280" height="420" aria-hidden="true"></canvas>
     <div class="hero-overlay"></div>
     <div class="container hero-stage">
       <div class="hero-copy">
         <h2 class="hero-display">GO<br /><span>VISUAL</span></h2>
-        <p>We build interactive visual learning experiences that make concepts clear and engaging.</p>
-        <a href="#tabs" class="hero-cta-btn">EXPLORE TOPICS &rarr;</a>
+        <p>We build interactive visual learning experiences that make concepts clear, fast, and engaging.</p>
+        <a href="#topics-section" class="hero-cta-btn">EXPLORE TOPICS &rarr;</a>
       </div>
     </div>
   </section>
 
-  <main class="container workspace">
+  <!-- 3. Core Topics & Interactive Workspace + Updates & Impact Band -->
+  <main id="topics-section" class="container workspace">
+    <div class="band-intro">
+      <span class="eyebrow">WHAT WE DO</span>
+      <h2>WE DON'T JUST SHOW NOTES. WE MAKE CONCEPTS INTERACTIVE.</h2>
+    </div>
+
     <div class="layout-grid">
       <div class="main-col">
         <div class="section-head">
@@ -63,7 +77,19 @@
       </div>
 
       <aside class="side-col">
-        <section class="card updates-card">
+        <section class="card impact-card">
+          <span class="eyebrow">HUB SNAPSHOT</span>
+          <div class="impact-stat">
+            <strong id="topics-count-stat">4 Topics</strong>
+            <span>Interactive Learning Modules</span>
+          </div>
+          <div class="impact-stat">
+            <strong id="score-stat">0 / 4</strong>
+            <span>Quick Checks Passed</span>
+          </div>
+        </section>
+
+        <section id="updates-section" class="card updates-card">
           <span class="eyebrow">RELEASE LOG</span>
           <h2>App Updates</h2>
           <div id="updates-list" class="updates-list"></div>
@@ -72,7 +98,8 @@
     </div>
   </main>
 
-        <section class="next-band" aria-label="Build What's Next">
+  <!-- 4. Light Showcase Band ("Let's Build What's Next Together") -->
+  <section id="next-section" class="next-band" aria-label="Build What's Next">
     <div class="container next-band-grid">
       <div class="next-band-copy">
         <h2>LET'S BUILD<br />WHAT'S NEXT TOGETHER.</h2>
@@ -86,6 +113,7 @@
     </div>
   </section>
 
+  <!-- 5. Dark 3-Column Footer -->
   <footer class="footer">
     <div class="container footer-grid">
       <div class="footer-brand">
@@ -99,8 +127,8 @@
         <ul>
           <li><a href="index.html">Web Hub</a></li>
           <li><a href="app/index.html">Mobile App View</a></li>
-          <li><a href="#tabs">Topics</a></li>
-          <li><a href="#updates-list">App Updates</a></li>
+          <li><a href="#topics-section">Topics</a></li>
+          <li><a href="#updates-section">App Updates</a></li>
         </ul>
       </div>
 
@@ -115,102 +143,74 @@
   <script src="config.js"></script>
   <script src="data.js"></script>
   <script src="app.js"></script>
-<script>
-(function () {
-  const canvas = document.getElementById("hero-canvas");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
+  <script>
+  (function () {
+    const canvas = document.getElementById("hero-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
-  let t = 0;
-  function draw() {
-    t += 0.015;
-    const w = canvas.width;
-    const h = canvas.height;
-    ctx.clearRect(0, 0, w, h);
+    let t = 0;
+    function draw() {
+      t += 0.015;
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
 
-    // Sky/horizon gradient
-    const grad = ctx.createLinearGradient(0, 0, 0, h);
-    grad.addColorStop(0, "#091936");
-    grad.addColorStop(0.55, "#154c8c");
-    grad.addColorStop(1, "#0b2244");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, w, h);
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, "#091936");
+      grad.addColorStop(0.55, "#154c8c");
+      grad.addColorStop(1, "#0b2244");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
 
-    // Subtle glowing sun / core
-    const sunGrad = ctx.createRadialGradient(w * 0.52, h * 0.42, 6, w * 0.52, h * 0.42, 85);
-    sunGrad.addColorStop(0, "rgba(186, 230, 253, 0.85)");
-    sunGrad.addColorStop(0.45, "rgba(56, 189, 248, 0.25)");
-    sunGrad.addColorStop(1, "rgba(56, 189, 248, 0)");
-    ctx.fillStyle = sunGrad;
-    ctx.beginPath();
-    ctx.arc(w * 0.52, h * 0.42, 85, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Animated orbit ring around center
-    ctx.save();
-    ctx.translate(w * 0.52, h * 0.42);
-    ctx.rotate(Math.sin(t * 0.6) * 0.25);
-    ctx.strokeStyle = "rgba(125, 211, 252, 0.7)";
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    ctx.ellipse(0, 0, 74, 24, 0, 0, Math.PI * 2);
-    ctx.stroke();
-
-    const px = Math.cos(t * 1.8) * 74;
-    const py = Math.sin(t * 1.8) * 24;
-    ctx.fillStyle = "#ffffff";
-    ctx.beginPath();
-    ctx.arc(px, py, 4.5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-
-    // Perspective wireframe grid floor
-    const horizonY = h * 0.62;
-    ctx.strokeStyle = "rgba(103, 232, 249, 0.35)";
-    ctx.lineWidth = 1;
-    for (let i = -8; i <= 8; i++) {
+      const sunGrad = ctx.createRadialGradient(w * 0.56, h * 0.42, 6, w * 0.56, h * 0.42, 110);
+      sunGrad.addColorStop(0, "rgba(186, 230, 253, 0.85)");
+      sunGrad.addColorStop(0.45, "rgba(56, 189, 248, 0.25)");
+      sunGrad.addColorStop(1, "rgba(56, 189, 248, 0)");
+      ctx.fillStyle = sunGrad;
       ctx.beginPath();
-      ctx.moveTo(w * 0.5 + i * 22, horizonY);
-      ctx.lineTo(w * 0.5 + i * 68, h);
+      ctx.arc(w * 0.56, h * 0.42, 110, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      ctx.translate(w * 0.56, h * 0.42);
+      ctx.rotate(Math.sin(t * 0.6) * 0.22);
+      ctx.strokeStyle = "rgba(125, 211, 252, 0.72)";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 115, 34, 0, 0, Math.PI * 2);
       ctx.stroke();
+
+      const px = Math.cos(t * 1.8) * 115;
+      const py = Math.sin(t * 1.8) * 34;
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(px, py, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      const horizonY = h * 0.62;
+      ctx.strokeStyle = "rgba(103, 232, 249, 0.35)";
+      ctx.lineWidth = 1.2;
+      for (let i = -10; i <= 10; i++) {
+        ctx.beginPath();
+        ctx.moveTo(w * 0.56 + i * 28, horizonY);
+        ctx.lineTo(w * 0.56 + i * 92, h);
+        ctx.stroke();
+      }
+      for (let r = 1; r <= 6; r++) {
+        const y = horizonY + Math.pow(r / 6, 1.5) * (h - horizonY);
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      }
+
+      requestAnimationFrame(draw);
     }
-    for (let r = 1; r <= 5; r++) {
-      const y = horizonY + Math.pow(r / 5, 1.5) * (h - horizonY);
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(w, y);
-      ctx.stroke();
-    }
-
-    // Wireframe mountain peaks on left & right
-    ctx.strokeStyle = "rgba(165, 243, 252, 0.65)";
-    ctx.lineWidth = 1.2;
-    const peaks = [
-      [0, horizonY, 65, horizonY - 48, 130, horizonY],
-      [w - 140, horizonY, w - 75, horizonY - 56, w, horizonY]
-    ];
-    peaks.forEach(([x1, y1, x2, y2, x3, y3]) => {
-      const bob = Math.sin(t * 1.4) * 3;
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.lineTo(x2, y2 + bob);
-      ctx.lineTo(x3, y3);
-      ctx.stroke();
-    });
-
-    requestAnimationFrame(draw);
-  }
-  draw();
-})();
-</script>
+    draw();
+  })();
+  </script>
 </body>
 </html>
-
-
-
-
-
-
-
-

@@ -479,3 +479,119 @@ body {
   }
 }
 
+
+
+/* Featured Highlights & Impact Stats Band */
+.campaigns-band {
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  color: #0f172a;
+  padding: 72px 0;
+}
+
+.campaigns-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+.campaigns-header h2 {
+  font-size: clamp(2rem, 3.1vw, 2.85rem);
+  line-height: 1.08;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #111827;
+  text-transform: uppercase;
+}
+
+.campaigns-header h2 span {
+  color: #2563eb;
+}
+
+.campaigns-header p {
+  max-width: 420px;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: #475569;
+}
+
+.campaigns-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 36px;
+}
+
+.campaign-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 22px 20px;
+}
+
+.campaign-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #2563eb;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.campaign-card h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+.campaign-card p {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: #64748b;
+}
+
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 24px 20px;
+}
+
+.stat-item strong {
+  display: block;
+  font-size: clamp(1.75rem, 2.6vw, 2.35rem);
+  font-weight: 900;
+  line-height: 1.05;
+  color: #2563eb;
+  margin-bottom: 4px;
+}
+
+.stat-item span {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+@media (max-width: 900px) {
+  .campaigns-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .stats-strip {
+    grid-template-columns: 1fr;
+  }
+}

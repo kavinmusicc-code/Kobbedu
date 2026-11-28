@@ -7,54 +7,24 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="brand">
-        <h1 id="brand-name">KOBBEDU</h1>
-        <p id="brand-tagline">Learn in 3D &amp; AR</p>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-box">
+        <h1 id="brand-name"></h1>
+        <p id="brand-tagline"></p>
       </div>
-      <div class="topbar-actions">
-        <a href="app/index.html" id="open-app-link" class="btn btn-primary">Mobile App View</a>
-      </div>
+      <a href="app/index.html" id="open-app-link" class="app-switch-btn">Mobile App View</a>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="container hero-inner">
-      <div>
-        <span class="badge">INTERACTIVE 3D &amp; AR LEARNING</span>
-        <h2>Visual Concepts Made Simple &amp; Interactive</h2>
-        <p>Switch topics, inspect 3D visuals, and preview the companion mobile view in one lightweight workspace.</p>
-      </div>
-      <div class="hero-stats">
-        <div class="stat-box">
-          <strong>4</strong>
-          <span>Core Topics</span>
-        </div>
-        <div class="stat-box">
-          <strong>3D + Web</strong>
-          <span>Synced View</span>
-        </div>
-      </div>
-    </div>
-  </section>
+  <main class="hub-container">
+    <div class="hub-grid">
+      <div class="hub-main">
+        <nav class="tabs" id="tabs" aria-label="Topics"></nav>
 
-  <main class="container main-content">
-    <div class="workspace-grid">
-      <div class="workspace-main">
-        <div class="tabs-bar">
-          <span class="section-label">SELECT TOPIC</span>
-          <nav class="tabs" id="tabs" aria-label="Topics"></nav>
-        </div>
-
-        <section class="card stage-card">
-          <div class="stage-header">
-            <span id="stage-badge" class="stage-tag">3D PREVIEW</span>
-            <button type="button" id="toggle-spin-btn" class="btn btn-ghost">Pause / Spin</button>
-          </div>
-          <canvas id="scene3d" width="560" height="230"></canvas>
-
-          <div class="topic-body">
+        <section class="panel topic-panel">
+          <canvas id="scene3d" width="520" height="220"></canvas>
+          <div class="topic-meta">
             <h2 id="topic-title"></h2>
             <p class="sub" id="topic-subtitle"></p>
             <p id="topic-description"></p>
@@ -63,28 +33,14 @@
         </section>
       </div>
 
-      <aside class="workspace-side">
-        <section class="card updates-card">
-          <span class="section-label">CHANGELOG</span>
+      <aside class="hub-side">
+        <section class="panel updates-panel">
           <h2>App Updates</h2>
           <div id="updates-list"></div>
         </section>
       </aside>
     </div>
   </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong>KOBBEDU</strong>
-        <p>Lightweight 3D &amp; AR Learning Hub</p>
-      </div>
-      <div class="footer-links">
-        <a href="index.html">Web Hub</a>
-        <a href="app/index.html">Mobile App View</a>
-      </div>
-    </div>
-  </footer>
 
   <script src="config.js"></script>
   <script src="data.js"></script>

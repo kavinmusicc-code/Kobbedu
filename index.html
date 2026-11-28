@@ -105,18 +105,18 @@
     </div>
   </section>
 
-    <!-- 4. Banner Band ("Let's Build What's Next Together") -->
+      <!-- 4. Open Sketch Banner Band ("Let's Build What's Next Together") -->
   <section id="next-section" class="next-band" aria-label="Build What's Next">
-    <div class="container next-banner-box">
+    <canvas id="sketch-banner-canvas" width="900" height="360" aria-hidden="true"></canvas>
+    <div class="container next-banner-inner">
       <div class="next-band-copy">
         <h2>LET'S BUILD<br />WHAT'S NEXT TOGETHER.</h2>
         <p>Have a visual learning topic, interactive idea, or mobile app feature in mind? Explore the modules and build with KOBBEDU.</p>
-        <a href="app/index.html" class="next-band-btn">OPEN MOBILE VIEW &rarr;</a>
+        <a href="app/index.html" class="next-band-btn">GET IN TOUCH &rarr;</a>
       </div>
 
-      <div class="next-band-sketch" aria-label="Sketch Artwork Banner">
-        <img src="assets/kobbedu-sketch.png" alt="Kobbedu Sketch Banner" class="sketch-img" onerror="this.style.display='none'; document.getElementById('sketch-banner-canvas').style.display='block';" />
-        <canvas id="sketch-banner-canvas" width="640" height="280" style="display:none; width:100%; height:100%;"></canvas>
+      <div class="next-band-sketch" aria-label="Sketch Artwork">
+        <img src="assets/kobbedu-sketch.png" alt="Kobbedu Sketch Artwork" class="sketch-img" onerror="this.style.display='none';" />
       </div>
     </div>
   </section>
@@ -126,24 +126,29 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <strong class="footer-logo">KOBBEDU</strong>
-        <p class="footer-tagline">Visual &amp; Interactive Learning Hub</p>
+        <p class="footer-tagline">LEARN VISUALLY</p>
+        <div class="footer-marks" aria-hidden="true">
+          <span>&#9670;</span>
+          <span>&#9651;</span>
+          <span>&#9711;</span>
+        </div>
         <p id="copyright-line" class="footer-copy">&copy; <span id="copyright-year">2026</span> KOBBEDU &bull; Created by Prashant Sagar</p>
       </div>
 
       <div class="footer-col">
         <h3>QUICK LINKS</h3>
         <ul>
-          <li><a href="index.html">Web Hub</a></li>
-          <li><a href="app/index.html">Mobile App View</a></li>
-          <li><a href="#what-we-do">Services</a></li>
-          <li><a href="#next-section">Recent Campaigns</a></li>
+          <li><a href="#hero-section">HOME</a></li>
+          <li><a href="#what-we-do">SERVICES</a></li>
+          <li><a href="#next-section">RECENT CAMPAIGNS</a></li>
+          <li><a href="#copyright-line">PRIVACY POLICY</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h3>HUB ACCESS</h3>
-        <p class="footer-note">Lightweight learning workspace with instant topic switching and quick checks.</p>
-        <a href="app/index.html" class="footer-outline-btn">OPEN MOBILE VIEW &rarr;</a>
+        <h3>LEARNING HUB</h3>
+        <p class="footer-note">Interactive visual modules &amp; fast study workspace<br />Delhi, India<br />Prashant Sagar</p>
+        <a href="app/index.html" class="footer-outline-btn">GET IN TOUCH &rarr;</a>
       </div>
     </div>
   </footer>
@@ -301,7 +306,68 @@
     draw();
   })();
   </script>
+  <script>
+  (function () {
+    const sc = document.getElementById("sketch-banner-canvas");
+    if (!sc) return;
+    const sctx = sc.getContext("2d");
+    if (!sctx) return;
+
+    function drawOpenSketchBanner() {
+      const w = sc.width;
+      const h = sc.height;
+      sctx.clearRect(0, 0, w, h);
+
+      // Hand-shaded pencil/ink sketch lines across the banner background
+      sctx.save();
+      sctx.strokeStyle = "rgba(100, 116, 139, 0.24)";
+      sctx.lineWidth = 1;
+      for (let x = w * 0.42; x < w * 0.96; x += 12) {
+        sctx.beginPath();
+        sctx.moveTo(x, h * 0.12);
+        sctx.lineTo(x - 65, h * 0.88);
+        sctx.stroke();
+      }
+
+      // Sketch visor / optical frame & concept nodes on right half
+      sctx.strokeStyle = "rgba(30, 41, 59, 0.34)";
+      sctx.lineWidth = 1.6;
+      sctx.beginPath();
+      sctx.roundRect(w * 0.56, h * 0.26, 185, 86, 22);
+      sctx.stroke();
+
+      sctx.beginPath();
+      sctx.roundRect(w * 0.58, h * 0.32, 74, 54, 10);
+      sctx.roundRect(w * 0.68, h * 0.32, 74, 54, 10);
+      sctx.stroke();
+
+      // Connector lines & small sketch nodes
+      sctx.strokeStyle = "rgba(71, 85, 105, 0.32)";
+      sctx.lineWidth = 1.3;
+      sctx.beginPath();
+      sctx.moveTo(w * 0.65, h * 0.52);
+      sctx.lineTo(w * 0.52, h * 0.76);
+      sctx.moveTo(w * 0.74, h * 0.52);
+      sctx.lineTo(w * 0.84, h * 0.74);
+      sctx.stroke();
+
+      const nodes = [
+        [w * 0.52, h * 0.76],
+        [w * 0.84, h * 0.74],
+        [w * 0.78, h * 0.18]
+      ];
+      nodes.forEach(([nx, ny]) => {
+        sctx.beginPath();
+        sctx.arc(nx, ny, 14, 0, Math.PI * 2);
+        sctx.stroke();
+      });
+      sctx.restore();
+    }
+    drawOpenSketchBanner();
+  })();
+  </script>
 </body>
 </html>
+
 
 

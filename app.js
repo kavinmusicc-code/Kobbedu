@@ -103,6 +103,3 @@ renderButtons();
 renderDetail();
 renderUpdates();
 drawLight3D();
-
-// Open local file immediately to check
-Start-Process "index.html"

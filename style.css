@@ -518,41 +518,48 @@ body {
   color: #475569;
 }
 
-.campaigns-grid {
+.campaigns-grid-2x2 {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-  margin-bottom: 36px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-bottom: 38px;
 }
 
-.campaign-card {
+.campaign-card-lg {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 6px;
-  padding: 22px 20px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 28px 26px;
 }
 
-.campaign-tag {
+.campaign-tag-lg {
   display: inline-block;
-  font-size: 0.68rem;
+  font-size: 0.82rem;
   font-weight: 800;
-  letter-spacing: 0.8px;
+  letter-spacing: 0.9px;
   color: #2563eb;
   text-transform: uppercase;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
-.campaign-card h3 {
-  font-size: 1.05rem;
-  font-weight: 800;
+.campaign-card-lg h3 {
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-weight: 900;
+  line-height: 1.2;
   color: #111827;
-  margin-bottom: 6px;
+  margin-bottom: 10px;
 }
 
-.campaign-card p {
-  font-size: 0.86rem;
-  line-height: 1.55;
-  color: #64748b;
+.campaign-card-lg p {
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: #334155;
+}
+
+@media (max-width: 780px) {
+  .campaigns-grid-2x2 {
+    grid-template-columns: 1fr;
+  }
 }
 
 .stats-strip {
@@ -595,3 +602,4 @@ body {
     grid-template-columns: 1fr;
   }
 }
+

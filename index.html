@@ -8,7 +8,7 @@
 </head>
 <body>
   <!-- 1. Top Navigation Bar -->
-    <header class="topbar">
+  <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand">
         <a href="#hero-section" id="brand-name" class="brand-wordmark">KOBBEDU</a>
@@ -16,7 +16,7 @@
       <nav class="topnav-links" aria-label="Primary Navigation">
         <a href="#hero-section">HOME</a>
         <a href="#topics-section">SERVICES</a>
-        <a href="#updates-section">RECENT CAMPAIGNS</a>
+        <a href="#next-section">RECENT CAMPAIGNS</a>
         <a href="#copyright-line">PRIVACY POLICY</a>
       </nav>
       <a href="#next-section" class="get-touch-btn">GET IN TOUCH &rarr;</a>
@@ -36,64 +36,12 @@
     </div>
   </section>
 
-  <!-- 3. Core Topics & Interactive Workspace + Updates & Impact Band -->
+  <!-- 3. Clean Work-in-Progress Section (No Topics / Quick Check / Hub Snapshot / App Updates) -->
   <main id="topics-section" class="container workspace">
     <div class="band-intro">
-      <span class="eyebrow">WHAT WE DO</span>
+      <span class="eyebrow">STRUCTURE IN PROGRESS</span>
       <h2>BUILDING THE VISUAL PLATFORM STRUCTURE.</h2>
-    </div>
-
-    <div class="layout-grid">
-      <div class="main-col">
-        <div class="section-head">
-          <span class="eyebrow">TOPICS</span>
-          <nav id="tabs" class="tabs" aria-label="Learning Topics"></nav>
-        </div>
-
-        <article class="card topic-card">
-          <div id="visual-stage" class="visual-stage">
-            <span id="visual-tag" class="visual-tag">SOLAR SYSTEM</span>
-            <span id="visual-hint" class="visual-hint">8 planets orbit the Sun</span>
-          </div>
-
-          <div class="topic-content">
-            <h2 id="topic-title">Solar System</h2>
-            <p id="topic-subtitle" class="sub">Space &amp; Planets</p>
-            <p id="topic-description" class="desc"></p>
-            <ul id="topic-points" class="points"></ul>
-          </div>
-
-          <div id="quiz-box" class="quiz-box">
-            <div class="quiz-header-row">
-              <span class="eyebrow" style="margin-bottom:0;">QUICK CHECK</span>
-              <span id="quiz-score-badge" class="score-pill">Checked: 0 / 4</span>
-            </div>
-            <p id="quiz-question" class="quiz-q"></p>
-            <div id="quiz-options" class="quiz-options"></div>
-            <p id="quiz-feedback" class="quiz-feedback"></p>
-          </div>
-        </article>
-      </div>
-
-      <aside class="side-col">
-        <section class="card impact-card">
-          <span class="eyebrow">HUB SNAPSHOT</span>
-          <div class="impact-stat">
-            <strong id="topics-count-stat">4 Topics</strong>
-            <span>Interactive Learning Modules</span>
-          </div>
-          <div class="impact-stat">
-            <strong id="score-stat">0 / 4</strong>
-            <span>Quick Checks Passed</span>
-          </div>
-        </section>
-
-        <section id="updates-section" class="card updates-card">
-          <span class="eyebrow">RELEASE LOG</span>
-          <h2>App Updates</h2>
-          <div id="updates-list" class="updates-list"></div>
-        </section>
-      </aside>
+      <p class="sub">Modules, visual blocks, and sections are being crafted step by step.</p>
     </div>
   </main>
 
@@ -126,8 +74,8 @@
         <ul>
           <li><a href="index.html">Web Hub</a></li>
           <li><a href="app/index.html">Mobile App View</a></li>
-          <li><a href="#topics-section">Topics</a></li>
-          <li><a href="#updates-section">App Updates</a></li>
+          <li><a href="#topics-section">Services</a></li>
+          <li><a href="#next-section">Recent Campaigns</a></li>
         </ul>
       </div>
 
@@ -139,11 +87,11 @@
     </div>
   </footer>
 
-  <script src="config.js"></script>
-  <script src="data.js"></script>
-  <script src="app.js"></script>
   <script>
   (function () {
+    const yearEl = document.getElementById("copyright-year");
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
     const canvas = document.getElementById("hero-canvas");
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -213,5 +161,3 @@
   </script>
 </body>
 </html>
-
-
